@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use these calculations, please cite the accompanying preprint."
+title: "Reproduction code for General relativity admits a form of classical holography"
+authors:
+  - family-names: "Brown"
+    given-names: "Christopher R."
+preferred-citation:
+  type: unpublished
+  title: "General relativity admits a form of classical holography"
+  authors:
+    - family-names: "Brown"
+      given-names: "Christopher R."
+  year: 2026
+  notes: "Preprint submitted to Classical and Quantum Gravity."

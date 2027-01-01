@@ -1,0 +1,540 @@
+\DocumentMetadata{lang=en-US,testphase={phase-III,math,table,firstaid}}
+\documentclass[12pt,letterpaper]{article}
+\usepackage[textwidth=476pt,top=0.95in,bottom=0.94in,headheight=16pt,headsep=15pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype,booktabs,graphicx,fancyhdr,xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{164859}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink,
+ pdfauthor={Christopher R. Brown},pdftitle={Supplementary material for General relativity admits a form of classical holography}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily Classical holography in general relativity}
+\fancyhead[R]{\small\sffamily Supplementary material}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.4em}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+% Attach the prose summary to the tagged tabular structure when available.
+\ExplSyntaxOn
+\NewDocumentCommand{\TableSummary}{m}{
+  \cs_if_exist:NT \g__tbl_struct_table_tl {
+    \cs_if_exist:NT \__tag_struct_prop_gput:nne {
+      \str_set_convert:Nnnn \l_tmpa_str {#1} {default} {utf16/hex}
+      \__tag_struct_prop_gput:nne {\g__tbl_struct_table_tl}{Alt}{<\l_tmpa_str>}
+    }
+  }
+}
+\ExplSyntaxOff
+\renewcommand{\thetable}{\Roman{table}}
+\newtheoremstyle{result}{8pt plus 2pt}{6pt plus 2pt}{\itshape}{}{\bfseries}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem*{reconstruction}{Fixed-wall reconstruction theorem}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}%
+  \setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}%
+  \setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}%
+}
+\raggedbottom
+\widowpenalty=7000
+\clubpenalty=7000
+\displaywidowpenalty=7000
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thetable}{S\Roman{table}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\sffamily\bfseries SUPPLEMENTARY MATERIAL\par}
+\vspace{8pt}
+{\LARGE\bfseries General relativity admits\\[2pt]
+a form of classical holography\par}
+\vspace{8pt}
+{\large Christopher R. Brown\par}
+\vspace{3pt}
+{\small Independent Researcher, Morganton, Georgia, USA\par}
+\end{center}
+\noindent We give the expansion coefficients, exhibit four candidate profiles, reproduce the numerical examples and analyze a calibrated resonance for a prescribed area profile.
+
+\section{The coefficients for one fixed mode}
+Sections S1--S3 give the coefficients used in the one-mode proof in Appendix~A of the article.
+Sections S4 and S5 explain why one further reading can leave as many as four profiles in Appendix~B.
+Section S6 gives two ways to reproduce Table~I. Sections S7 and S8 concern one fixed outer sphere.
+
+Fix $n\geq 1$, put $K=n^2\pi^2$, and write $k=\sqrt K$.
+In Secs. S1--S5, $h$ is the width in the common coordinate $s$ of Appendix~A.
+Section S6 uses width in $y$.
+For a dipole, $s=\sqrt 2\,y$ up to translation.
+Let $x=X(s)$ be smooth with $X'>0$, $V(X)=1/X'^2$, and $p=X''/X'$.
+Primes on functions of $s$ denote $s$ derivatives.
+
+\subsection{Averages of the scaled potential}
+Let $L$ and $M$ be the length and midpoint of the interval with endpoints $X(s\pm h/2)$.
+Write $F_i$ for the coefficient of $h^i$ in the $n$th Dirichlet eigenvalue on $[-1/2,1/2]$ with potential
+\begin{equation}
+  U(h,t)=L^2V(M+Lt)=h^2+\sum_{i=3}^8 h^i U_i(t)+O(h^9).
+  \label{eq:S1}
+\end{equation}
+Write $M_j=\langle t^j\rangle $ for the moments with weight $1-\cos(2k(t+1/2))$.
+Odd moments vanish.
+Two integrations by parts at each step give
+\begin{equation}
+  \begin{aligned}
+    M_2&=\frac 1{12}-\frac 1{2K},\qquad M_4=\frac 1{80}-\frac 1{4K}+\frac 3{2K^2},\\
+    M_6&=\frac 1{448}-\frac 3{32K}+\frac{15}{8K^2}-\frac{45}{4K^3}.
+  \end{aligned}
+  \label{eq:S2}
+\end{equation}
+Set $T_j=X^{(j+1)}/X'$ and $q_j=(X')^{j+2}V^{(j)}(X)/j!$.
+Thus $T_0=q_0=1$ and
+\begin{equation}
+  T_{j+1}=T_j'+pT_j,\qquad q_{j+1}=\frac{q_j'-(j+2)pq_j}{j+1}.
+  \label{eq:S3}
+\end{equation}
+For $w=h^2$, retain powers through $w^3$ in
+\begin{equation}
+  \begin{aligned}
+    E=\frac{L}{hX'}&=1+\frac{T_2w}{24}+\frac{T_4w^2}{1920}+\frac{T_6w^3}{322560}+O(w^4),\\
+    D=\frac{M-X}{X'}&=\frac{T_1w}{8}+\frac{T_3w^2}{384}+\frac{T_5w^3}{46080}+O(w^4).
+  \end{aligned}
+  \label{eq:S4}
+\end{equation}
+The Taylor terms in $U/h^2$ are $E^2 q_j(D+hEt)^j$.
+Keeping even powers of $t$ gives $\langle U_{2j+2}\rangle =[w^j]\mathcal A$ for $j=1,2,3$, where
+\begin{equation}
+  \begin{aligned}
+    \mathcal A={}&E^2(1+q_1D+q_2D^2+q_3D^3)\\
+    &+w E^4 M_2(q_2+3q_3D+6q_4D^2)\\
+    &+w^2 E^6 M_4(q_4+5q_5D)+w^3 E^8 M_6 q_6 .
+  \end{aligned}
+  \label{eq:S5}
+\end{equation}
+Here $[w^j]$ extracts the coefficient of $w^j$.
+In the notation of Appendix~A, $q_j=P_j/j!$.
+
+\subsection{The three second-order responses}
+Write $\phi (t)=\sqrt 2\sin(k(t+1/2))$.
+In the eigenvalue expansion about zero potential, let $\mathcal B$ be the symmetric bilinear form whose diagonal gives the second-order term.
+For $B_{ij}=\mathcal B(t^i,t^j)$, differentiation of the eigenfunction equation gives
+\begin{equation}
+  Y_i''+KY_i=(t^i-M_i)\phi,\qquad B_{ij}=\int_{-1/2}^{1/2}(t^j-M_j)\phi Y_i\,dt.
+  \label{eq:S6}
+\end{equation}
+Here derivatives are in $t$ and $Y_i$ vanishes at the endpoints.
+Adding any multiple of $\phi $ leaves the integral unchanged.
+Put $Y_i=\sqrt 2[A_i\cos(k(t+1/2))+D_i\sin(k(t+1/2))]$.
+The equations $A_i''+2kD_i'=0$ and $D_i''-2kA_i'=t^i-M_i$ are solved by
+\begin{equation}
+  A_1=\frac{1/4-t^2}{4k},\qquad D_1=\frac{t}{4K},\qquad A_2=\frac{t(1/4-t^2)}{6k},\qquad D_2=\frac{t^2}{4K}.
+  \label{eq:S7}
+\end{equation}
+For $v=t^j-M_j$, integration by parts reduces $B_{ij}$ to $\langle vD_i\rangle +(2k)^{-1}\int_{-1/2}^{1/2}(vA_i)'\cos(2k(t+1/2))\,dt$.
+Consequently
+\begin{equation}
+  B_{11}=\frac{K-15}{48K^2},\qquad B_{13}=\frac{K^2-55K+420}{320K^3},\qquad B_{22}=\frac{K^2-75K+630}{720K^3}.
+  \label{eq:S8}
+\end{equation}
+The order-$h^2$ potential is constant.
+Removing it makes the cubic perturbation remainder $O(h^9)$.
+The remaining terms needed for $\mathcal B$ are $U_3=q_1t$, $U_4=\text{constant}+q_2t^2$ and $U_5=Jt+q_3t^3$, where $J=T_2q_1/8+T_1q_2/4$.
+Since $\mathcal B(1,\cdot)=0$, the coefficients are
+\begin{equation}
+  \begin{aligned}
+    F_4&=[w]\mathcal A=\frac{p'-\beta p^2/2}{2K},\qquad \beta =6-K/3,\\
+    F_6&=[w^2]\mathcal A+q_1^2 B_{11},\\
+    F_8&=[w^3]\mathcal A+2q_1(JB_{11}+q_3 B_{13})+q_2^2 B_{22}.
+  \end{aligned}
+  \label{eq:S9}
+\end{equation}
+For comparison with the article, if $h_y$ is the dipole shell width in $y$, then $h=\sqrt 2\,h_y$.
+The fourth-order term $F_4h^4$ here is $2E_nh_y^4$ in the article, so $F_4=E_n/2$.
+
+\section{The differential equation from sixth order}
+For two profiles let $p_\pm =m\pm d$ and write $\Delta F_i=F_i(p_+)-F_i(p_-)$.
+Fourth-order agreement gives $d'=\beta md$.
+Work where $d\ne 0$.
+Replace $K$ by $z$ in the coefficient formulas and put $Z=m'$.
+To compute $\Delta F_6$, generate the derivatives of $p_\pm $ through order three by applying
+\begin{equation}
+  Z\partial_m+\beta md\,\partial_d+m''\partial_Z+m'''\partial_{m''}
+  \label{eq:S10}
+\end{equation}
+successively to $m\pm d$.
+Only the $m''$ term and four multiples of $m$ survive in the scaled difference.
+Define $D_0(z)=z^2+30z-405$ and $C_*(z)=-2D_0(z)/45$.
+Collecting the coefficient of each monomial gives
+\begin{equation}
+  \frac{(-4z)^2}{2d}\Delta F_6 =C_*(z)\left[m''-m(aZ+bm^2+cd^2+e)\right],
+  \label{eq:S11}
+\end{equation}
+where
+\begin{equation}
+  \begin{aligned}
+    a&=\frac{5(z^3-18z^2+279z-1890)}{3D_0(z)},& b&=-\frac{(z-9)(z^3+3z^2-90z+2160)}{9D_0(z)},\\
+    c&=-\frac{2(58z^2-1185z+6210)}{D_0(z)},& e&=\frac{60(z-15)}{D_0(z)}.
+  \end{aligned}
+  \label{eq:S12}
+\end{equation}
+
+In particular, $q_1=-2p$ makes the bilinear contribution $128z^2B_{11}m$ after scaling and division.
+This is exactly $-C_* e m$.
+At $z=0$ the part independent of $B_{11}$ before inserting its formula is $18m''-140mZ+96m^3-552md^2$.
+The term in $e$ must be kept when generating the sixth-order examples at $z=K$.
+
+\subsection{Distinct rates in the reduced system}
+Assume $\Delta F_6=0$.
+On any subinterval with $m\ne 0$ put $S=m^2$, $R=d^2$ and $d\tau /ds=m$.
+With dots denoting derivatives in $\tau $ we get
+\begin{equation}
+  \dot S=2Z,\qquad \dot R=2\beta R,\qquad \dot Z=bS+cR+aZ+e.
+  \label{eq:S13}
+\end{equation}
+Adjoin a coordinate equal to one.
+The four rates are $0,2\beta $ and the roots of $H(t)=t^2-at-2b$.
+At $z=0$ they equal $0,12,6,16/9$.
+In particular,
+\begin{equation}
+  \beta b(a^2+8b)H(2\beta)H(4\beta)(4\beta -a)
+  \label{eq:S14}
+\end{equation}
+is nonzero there.
+The first four factors preclude coincident rates.
+The last two exclude a root equal to $4\beta $ and a sum of the two roots equal to $4\beta $.
+Thus only $2\beta +2\beta $ gives $4\beta $, even allowing repetition.
+All these tests and $C_*\ne 0$ hold at $z=K$ because $K$ is transcendental and the rational functions have rational coefficients.
+
+\section{Evaluating the eighth-order obstruction}
+The equation for $R$ gives $R(\tau)=R(0)\exp(2\beta \tau)$ after placing the origin of $\tau $ in the interval.
+Since $R(0)>0$, the term of rate $2\beta $ must occur.
+Normalize its $R$ coordinate to one.
+In the first three coordinates its direction is $v=(u,1,\beta u)$, where
+\begin{equation}
+  \begin{aligned}
+    u&=\frac{c}{2\beta^2-a\beta -b} =-\frac{9(58z^2-1185z+6210)}{G(z)},\\
+    G(z)&=4z^4-99z^3+288z^2+8505z-55890 .
+  \end{aligned}
+  \label{eq:S15}
+\end{equation}
+Generate $p_\pm $ and their first five derivatives by successive application of
+\begin{equation}
+  \mathcal D=Z\partial_m+\beta md\,\partial_d+ m(aZ+bm^2+cd^2+e)\partial_Z.
+  \label{eq:S16}
+\end{equation}
+Let $r_{ijk}$ be the coefficient of $m^id^jZ^k$ in the resulting $(-4z)^3\Delta F_8$.
+Interchanging the profiles forces $j$ odd.
+Give $m,d,Z$ weights $1,1,2$.
+Differentiation by $\mathcal D$ raises weight by one except for $me\partial_Z$, which lowers it by one.
+Hence $i+j+2k$ is even and at most six, so $i$ is odd as well.
+Dividing by $2md$ gives a polynomial $Q(S,R,Z)$ of degree at most two.
+Its quadratic part satisfies
+\begin{equation}
+  Q_2(v)=\frac 12\sum_{i+j+2k=6}r_{ijk}\,u^{(i-1)/2}(\beta u)^k.
+  \label{eq:S17}
+\end{equation}
+The sum uses the six triples with positive odd $i,j$ and $k\ge 0$.
+Neither $e$ nor the bilinear terms of $F_8$ contribute, since each would lower the weight.
+Substitution and cancellation give
+\begin{equation}
+  Q_2(v)=-\frac{16z(z-6)P(z)}{63G(z)^2},
+  \label{eq:S18}
+\end{equation}
+where
+\begin{equation}
+  \begin{aligned}
+    P(z)={}&1802z^9-283172z^8+17098002z^7-558376155z^6\\
+    &+11190947634z^5-144911550447z^4+1223147945520z^3\\
+    &-6526291303980z^2+20051930278800z-27106041916800 .
+  \end{aligned}
+  \label{eq:S19}
+\end{equation}
+Thus $Q_2(v)$ vanishes at zero with derivative $-304128/23$, in agreement with the trial functions in Appendix~A.
+In particular $Q_2(v)\ne 0$ at $z=K$. A solution with $\Delta F_8=0$ would require the coefficient of $\exp(4\beta \tau)$ in $Q$ to vanish.
+That coefficient is $Q_2(v)$ times the square of the nonzero amplitude in $R$.
+This contradiction excludes every interval with $md\ne 0$.
+
+\section{Checking the dependence on the initial slope}
+The purpose of this calculation is to bound how many initial slopes give the same reading on a single shell.
+In Appendix~B, the parameter $\alpha $ equals the width in $s$ times the initial value of $p$.
+To evaluate the limiting function $D(\alpha,0)$, put $\kappa =3-K/6$ and let $R(\eta)=(1-\kappa \alpha \eta)^{-1/\kappa}$.
+Here $R$ is the normalized optical speed.
+The integral of $R$ from zero to $\eta $ has endpoint separation $W$ and midpoint $C$ on $[-1/2,1/2]$.
+Direct integration gives
+\begin{equation}
+  \begin{aligned}
+    W&=1+w_2\alpha^2+w_4\alpha^4+O(\alpha^6),& C&=c_1\alpha +c_3\alpha^3+O(\alpha^5),\\
+    w_2&=\frac{1+\kappa}{24},& w_4&=\frac{(1+\kappa)(1+2\kappa)(1+3\kappa)}{1920},\\
+    c_1&=\frac 18,& c_3&=\frac{(1+\kappa)(1+2\kappa)}{384}.
+  \end{aligned}
+  \label{eq:S20}
+\end{equation}
+In the centered optical coordinate $t$, the first variation of the eigenvalue gives
+\begin{equation}
+  D(\alpha,0)=W^2\left \langle [1-(\kappa -1)\alpha (C+Wt)]^{2/(\kappa -1)}\right \rangle.
+  \label{eq:S21}
+\end{equation}
+Let $b_j=\prod_{i=0}^{j-1}[i(\kappa -1)-2]/j!$.
+The coefficients of $\alpha^2$ and $\alpha^4$ inside the average, after integration, are
+\begin{equation}
+  \begin{aligned}
+    L_2&=b_1 c_1+b_2 M_2,\\
+    L_4&=b_1 c_3+b_2(c_1^2+2w_2M_2)+3b_3 c_1 M_2+b_4 M_4.
+  \end{aligned}
+  \label{eq:S22}
+\end{equation}
+Multiplication by $W^2$ gives $2w_2+L_2=0$ and
+\begin{equation}
+  [\alpha^4]D(\alpha,0)=2w_4+w_2^2+2w_2L_2+L_4 =-\frac{(K-6)(4K^2-75K+360)}{12960K}.
+  \label{eq:S23}
+\end{equation}
+This is negative for every $n\ge 1$.
+The quadratic has negative discriminant and $K>6$.
+
+\paragraph{Independent coefficient checks.}
+The program \texttt{check\_algebra.py} reconstructs the scaled potential by inverting the Taylor series of $X$ with $X'=1$ at the center.
+It treats $B_{11},B_{13},B_{22}$ as free symbols, so the obstruction check does not require their explicit values.
+To check the initial-slope calculation it also substitutes $p^{(j)}(0)=j!\kappa^j$ from $p'=\kappa p^2$, $p(0)=1$, into the reverted series.
+The resulting polynomial coefficients agree through degree six with the direct expansion of the integrand including $W^2$.
+Running the program with \texttt{-{}-details} prints $a,b,c,u$ and $Q_2(v)$ as rational functions.
+Additional checks verify the three bilinear responses, the constant $e$ and the polynomial in Sec. S5.
+The analytic perturbation and regularity arguments are given in the article.
+
+\section{A first shell can leave four candidates}
+The upper bound in Proposition~7 of the article is attained at a prescribed center for all sufficiently small positive widths.
+We construct four matches to the same reading by first finding four simple roots of a polynomial, then showing that each root gives rise to an exact match.
+
+Use $n=1$, $K=\pi^2$, $\kappa =3-K/6$, $B=3$ and the constant forcing $f=3$ in (B1).
+Solve $p'=\kappa p^2+f$ about $s=0$ for $p(0)=\theta $.
+On a short common interval the solutions exist and are analytic for all $\theta $ in any prescribed compact range, with the interval chosen after the range.
+Recover $X'$ by integrating $p=(\log X')'$, and set $\rho =\sqrt 2 X'$.
+The resulting profiles share $E_1=f/K$ and the same areal labels.
+Since $p'>0$, no two distinct profiles are the exceptional constant-slope pair.
+
+Write $F(\theta,h)$ for the squared product on the shell centered at zero of width $h$ in $s$.
+To evaluate its sixth-order term at zero, substitute
+\begin{equation}
+  p=\theta,\quad p'=\kappa \theta^2+f,\quad p''=2\kappa \theta p',\quad p'''=2\kappa \big((p')^2+\theta p''\big)
+  \label{eq:S24}
+\end{equation}
+into (S9).
+The result is $F_6(\theta)=C+b_*\theta^2-a_*\theta^4$, where $C$ is independent of $\theta $ and
+\begin{equation}
+  \begin{aligned}
+    a_* &= \frac{(K-6)(4K^2-75K+360)}{12960K},\\
+    b_* &=4B_{11}+\frac{f(K^3-13K^2+75K-360)}{360K^2} =\frac{K^3-13K^2+85K-510}{120K^2}.
+  \end{aligned}
+  \label{eq:S25}
+\end{equation}
+Both coefficients are positive.
+For $b_*$, the cubic in the numerator is increasing on the real line and is positive at $49/5<\pi^2$.
+
+Choose $\theta_*=\sqrt{b_*/(4a_*)}$.
+The equation $F_6(\theta)=F_6(\theta_*)$ has four simple roots
+\begin{equation}
+  \theta =\pm \theta_*,\qquad \theta =\pm \sqrt{3}\,\theta_*.
+  \label{eq:S26}
+\end{equation}
+Take disjoint closed neighborhoods around those roots inside a compact range of initial values, with the roots in the interiors.
+For the same fixed target profile $\theta_*$,
+\begin{equation}
+  h^{-6}\big(F(\theta,h)-F(\theta_*,h)\big) \ \longrightarrow \ F_6(\theta)-F_6(\theta_*)
+  \label{eq:S27}
+\end{equation}
+at both endpoints of each neighborhood, because the lower coefficients are common.
+Thus for all sufficiently small positive $h$ the exact difference changes sign in each neighborhood.
+Continuous dependence on $\theta $ gives four exact matches, and Proposition~7 gives at most four.
+The target stays fixed as $h$ varies.
+The other three initial values can depend on $h$.
+
+\section{Reproducing Table~I}
+In this section $h$ denotes width in $y$.
+The quantity compared in Table~I is
+\begin{equation}
+  Q(h)=\frac{4\pi^2}{3h^4}\left(P_2^2-P_1^2-3\pi^2\right),
+  \label{eq:S28}
+\end{equation}
+where $P_1,P_2$ refer to dipole modes.
+Use $r_0=1$.
+The five dimensionless widths in $y$ are $h=0.4/2^j$ for $j=0,\ldots,4$.
+Both calculations use the metrics themselves.
+Neither uses the limiting value of $Q$ to compute a resonance.
+
+\subsection{Projection}
+For $q_0=\operatorname{arctanh}(1/\sqrt 3)$, set $z=\tanh(q_0+y/2)$ in vacuum and $z=\tanh(q_0-y/2)$ for the area profile.
+The pairs $(x,\rho)$ are
+\begin{equation}
+  \left(r+\frac 23\log(3r/2-1),\frac r z\right),\quad r=\frac{2}{3(1-z^2)} \qquad \text{and}\qquad (r,rz),\quad r=\frac 32(1-z^2),
+  \label{eq:S29}
+\end{equation}
+respectively.
+Compute $x_\pm $ at $y=\pm h/2$ and $L=x_+-x_-$.
+In the fractional optical coordinate $\xi =(x-x_-)/L$ use the normalized basis $\sqrt 2\sin(j\pi \xi)$.
+Since $d\xi =\rho \,dy/L$, the potential $2L^2/\rho^2$ contributes the matrix elements
+\begin{equation}
+  4L\int_{-h/2}^{h/2}\frac{\sin(j\pi \xi (y))\sin(k\pi \xi (y))}{\rho (y)}\,dy.
+  \label{eq:S30}
+\end{equation}
+For Gauss--Legendre nodes and weights $u_i,w_i$ on $[-1,1]$, set $y_i=hu_i/2$, $\xi_i=(x(y_i)-x_-)/L$ and
+\begin{equation}
+  S_{ji}=\sqrt{\frac{2hL w_i}{\rho (y_i)}}\sin(j\pi \xi_i),\qquad H_{jk}=j^2\pi^2\delta_{jk}+(SS^{\mathsf T})_{jk}.
+  \label{eq:S31}
+\end{equation}
+Use the first two eigenvalues of $H$ as $P_1^2,P_2^2$ in (S28), which is Eq. (29) of the article.
+With 40 digits of working precision, the maximum change in $Q$ between 12 basis functions with 48 nodes and 24 functions with 96 nodes was $2.86024\times 10^{-10}$, rounded to six significant digits.
+
+\subsection{Shooting}
+For a direct check use $y=h(t-1/2)$, $R(t)=\rho (y)$, $\bar R=\int_0^1R(t)\,dt$ and $F=P_n^2$.
+Changing variables in Eq. (4) of the article gives
+\begin{equation}
+  Y''=(R'/R)Y'+\left[2h^2-F(R/\bar R)^2\right]Y,\qquad Y(0)=0,\quad Y'(0)=1.
+  \label{eq:S32}
+\end{equation}
+Solve $Y(1)=0$ near $n^2\pi^2+2h^2$ for $n=1,2$. A constant multiplier of $R$ cancels.
+For a Taylor calculation about zero, use $z'=\pm h(1-z^2)/2$ with the corresponding sign from the preceding subsection.
+Take $R=1/[z(1-z^2)]$ in vacuum and $R=z(1-z^2)$ for the area profile.
+If $D=R'/R$, $T=(R/\bar R)^2$ and subscripts denote Taylor coefficients, the recurrence is
+\begin{equation}
+  (j+2)(j+1)Y_{j+2} =2h^2Y_j+\sum_{i=0}^j\left[D_i(j-i+1)Y_{j-i+1}-F T_i Y_{j-i}\right].
+  \label{eq:S33}
+\end{equation}
+Taylor degrees 94 and 120, using 52 digits of working precision, reproduced every printed value.
+The largest absolute difference in $Q$ between degree 120 and the finer projection was $3.25646\times 10^{-12}$ or less.
+These comparisons check convergence numerically and do not certify an error bound.
+
+\paragraph{Programs.}
+We tested the scripts with Python 3.12.16, SymPy 1.14.0, and mpmath 1.3.0.
+From the \texttt{reproduction} directory of the source archive, run the following commands in order.
+\begin{verbatim}
+python check_algebra.py --details
+python make_table.py
+python check_shooting.py
+\end{verbatim}
+The first program prints the symbolic checks.
+The second computes both projections.
+The third recomputes the finer projection and compares it with both shooting calculations.
+No observational inputs or fitted parameters are required.
+
+\clearpage
+\section{Reproducing the fixed-wall reconstruction}
+
+We use $R$ as the unit of length and wall time. For $j=1,2$ generate two targets with
+$R=1$ and $p_r=0$,
+\begin{equation}
+ m(r)=\tfrac38 r^{j+1},\qquad B=(1-3r^j/4)^{-1},\qquad
+ N=\left(\frac{1/4}{1-3r^j/4}\right)^{1/(2j)}. \label{eq:S34}
+\end{equation}
+Indeed, $N(1)=1$ and $2rN_r/N=B-1$. The corresponding densities are
+$3(j+1)r^{j-2}/(32\pi)$. The two values of $j$ enter the forward calculation and the
+error comparison only.
+
+\paragraph{Generating the trace.}
+Integrate $r_z=-N/\sqrt B$ from $r(0)=1$ to $Z=1.1$ and set $q=2(N/r)^2$.
+For $n$ inverse intervals, take $5n$ forward intervals with spacing $k=Z/(5n)$ in both
+characteristic coordinates. Set $W_{i,l}=W(ik,lk)$, $q_i=q(ik)$.
+Use Eq.~(33) of the article on $l=0$ with cumulative Simpson quadrature and put
+$W_{i,i}=0$. For $0<l<i$, advance in order of increasing $i+l$ by
+\begin{equation}
+ W_{i,l}=\big(1-k^2q_{i-l}/2\big)(W_{i-1,l}+W_{i,l-1})-W_{i-1,l-1}. \label{eq:S35}
+\end{equation}
+At each $i=5,10,\ldots,5n$ evaluate $D(2ik)=-W_b(ik,ik)$ using
+$[4W_{i,i-1}-3W_{i,i-2}+4W_{i,i-3}/3-W_{i,i-4}/4]/k$.
+Use $D(0^+)=-1$ at the origin.
+
+\paragraph{Inversion.}
+On the coarse grid, integrate Eq.~(34) by trapezoidal quadrature, increasing $a$ by
+one step at a time. At each step initialize $q$ by its previous value and update the
+coupled equations six times. Compute $\rho=\sqrt{2/q}$ and differentiate by centered
+second-order differences with one-sided second-order stencils at the endpoints.
+Use cumulative Simpson quadrature in Eq.~(36).
+Table~SI compares the inferred mass with the prescribed mass at the same optical depth.
+For the half-radius test we interpolate the recovered mass as a function of the recovered
+radius by a cubic spline.
+
+\begin{table}[htb]
+\centering
+\caption{Maximum of $|m_{\rm rec}(z_i)-m_{\rm true}(z_i)|/R$ over all inverse grid points.
+The columns give the number of equal depth intervals.}
+\smallskip
+{\small\noindent\textit{Alt text:} For both profiles each doubling of the number of intervals
+divides the maximum mass error by about four. Both errors are below one part per million
+of the wall radius on the finest grid.\par}
+\smallskip
+\tagpdfsetup{table/header-rows={1}}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Input density & 250 & 500 & 1,000 \\
+\midrule
+Proportional to $1/r$ & $6.14\times10^{-6}$ & $1.53\times10^{-6}$ & $3.86\times10^{-7}$ \\
+Uniform & $1.38\times10^{-5}$ & $3.45\times10^{-6}$ & $8.60\times10^{-7}$ \\
+\bottomrule
+\end{tabular}
+\TableSummary{For both profiles each doubling of the number of intervals divides the maximum mass error by about four. Both errors are below one part per million of the wall radius on the finest grid.}
+\end{table}
+
+\paragraph{Independent checks.}
+For a constant potential $q=2$, the decaying Laplace solution is
+$\exp(-z\sqrt{p^2+2})$, with $p$ the transform variable. Its regular derivative trace
+has transform $p-\sqrt{p^2+2}$, so $D(t)=-\sqrt2\,J_1(\sqrt2\,t)/t$, where $J_1$ is the
+Bessel function of the first kind. Feeding this trace directly to the inversion at
+$n=1{,}000$ gave a maximum error in $q$ below $2.01\times10^{-6}$.
+For (S34), a quartic fit to the first eight trace samples including zero gave
+$D''(0^+)\simeq-0.250001$ and $-0.906251$. The exact values from Eq.~(39) are
+$-1/4$ and $-29/32$.
+
+\clearpage
+\section{One calibrated resonance when the area profile is given}
+
+The pulse experiment estimates the mass profile without selecting a power of $r$.
+There is a simpler inverse problem if $m(r)=r^2/(2H)$ and $p_r=0$ are given in advance.
+Consider the area metric in Eq.~(30) of the article on $0<r\le R<H$. Write $\alpha=R/H$,
+$\xi=r/R$ and $F=\omega_R R$, with $\omega_R$ the lowest dipole angular frequency in
+proper time at the wall. In the coordinates of Eq.~(30), $dx=dr$ and
+$\omega_R=\omega\sqrt{1-\alpha}$.
+
+\subsection{Finite energy at the center}
+The center is singular. We impose finite radial field energy there and the Dirichlet
+condition at the outer conductor. The two indicial exponents of the radial equation
+are $2$ and $-1$. Only the branch proportional to $\xi^2$ to leading order has finite
+energy. The quadratic form has domain $H^1_0(0,1)$, since Hardy's inequality bounds
+$\int_0^1|u|^2/\xi^2\,d\xi$ by $4\int_0^1 |u'|^2\,d\xi$ on that space. Equation~(4)
+of the article gives
+\begin{equation}
+ F(\alpha)^2=\min_{\substack{u\in H_0^1(0,1)\\\|u\|_2=1}}
+ \int_0^1\!\left[(1-\alpha)|u'|^2+
+ \frac{2(1-\alpha)}{\xi^2(1-\alpha\xi)}|u|^2\right]d\xi . \label{eq:S36}
+\end{equation}
+The derivative of $(1-\alpha)/(1-\alpha\xi)$ with respect to $\alpha$ equals
+$(\xi-1)/(1-\alpha\xi)^2<0$ in the interior. Also $\int_0^1 |u'|^2\,d\xi\ge\pi^2$
+for normalized $u$. Testing at $\alpha_2$ with the minimizer at $\alpha_1$ gives
+\begin{equation}
+ F(\alpha_1)^2-F(\alpha_2)^2\ge\pi^2(\alpha_2-\alpha_1),
+ \qquad 0<\alpha_1<\alpha_2<1. \label{eq:S37}
+\end{equation}
+Thus a compatible reading uniquely fixes $H=R/\alpha$, with
+$|\Delta\alpha|\le |\Delta F^2|/\pi^2$. For example, solving $u(1)=0$ using the regular series
+$u=\xi^2\sum_{i\ge0}c_i\xi^i$ with $c_0=1$ and
+$F=2.503955672052215$ gives $\alpha\simeq0.75$.
+
+\subsection{An unknown fixed inner reflector}
+For an inner conductor of radius $a>0$, retain the calibrated half-return time $T_R$
+as well as $\omega_R$. Set $d=T_R/R$, $w=\sqrt{1-\alpha}$ and $y=(R-r)/(R-a)$.
+Since $T_R=(R-a)/w$, we have $a/R=1-dw$.
+The squared product $(\omega_R T_R)^2$ is the first Dirichlet eigenvalue on $(0,1)$
+with potential
+\begin{equation}
+ V_w(y)=\frac{2d^2}{(1-dwy)^2[1+d(w^{-1}-w)y]}. \label{eq:S38}
+\end{equation}
+For fixed $d$ both denominator factors decrease strictly in $w$ for $y>0$ on
+$0<w<\min(1,1/d)$. The first eigenvalue increases strictly by the variational principle.
+Thus the two readings fix $w$, hence $H$ and $a$. The profile below $a$ follows only
+by extrapolation. For $(d,\omega_R T_R)=(\sqrt{10}/3,3.345744020661218)$ and
+$(3\sqrt5/4,4.024688444439515)$, shooting gives $(a/H,R/H)=(0.6,0.9)$ and $(0.2,0.8)$.
+
+\paragraph{Programs.}
+Run \texttt{python fixed\_wall.py} for Secs.~S7 and S8, then
+\texttt{python figure.py} to regenerate Fig.~1. These checks use NumPy 2.3.5,
+SciPy 1.17.0 and Matplotlib 3.10.8.
+\end{document}

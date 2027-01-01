@@ -1,0 +1,3 @@
+Figure 1: Two line plots show the response at the wall over time and the recovered mass fraction as a function of radius. The two signals start with the same slope and then diverge. Inside half the wall radius, the recovered mass fraction is one quarter for density inversely proportional to radius and one eighth for uniform density.
+
+Table I: As the shell width decreases, the stability indicator Q approaches minus one in Schwarzschild vacuum and plus one in the area profile. The signs agree with the predicted limits at all five widths.

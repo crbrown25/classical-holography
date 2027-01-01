@@ -1,0 +1,1434 @@
+\DocumentMetadata{lang=en-US,testphase={phase-III,math,table,firstaid}}
+\documentclass[12pt,letterpaper]{article}
+\usepackage[textwidth=491pt,top=0.95in,bottom=0.94in,headheight=16pt,headsep=15pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype,booktabs,graphicx,fancyhdr,xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{164859}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink,
+ pdfauthor={Christopher R. Brown},pdftitle={General relativity admits a form of classical holography}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily Classical holography in general relativity}
+\fancyhead[R]{\small\sffamily C. R. Brown}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.4em}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+% Attach the prose summary to the tagged tabular structure when available.
+\ExplSyntaxOn
+\NewDocumentCommand{\TableSummary}{m}{
+  \cs_if_exist:NT \g__tbl_struct_table_tl {
+    \cs_if_exist:NT \__tag_struct_prop_gput:nne {
+      \str_set_convert:Nnnn \l_tmpa_str {#1} {default} {utf16/hex}
+      \__tag_struct_prop_gput:nne {\g__tbl_struct_table_tl}{Alt}{<\l_tmpa_str>}
+    }
+  }
+}
+\ExplSyntaxOff
+\renewcommand{\thetable}{\Roman{table}}
+\newtheoremstyle{result}{8pt plus 2pt}{6pt plus 2pt}{\itshape}{}{\bfseries}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}%
+  \setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}%
+  \setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}%
+}
+\raggedbottom
+\widowpenalty=7000
+\clubpenalty=7000
+\displaywidowpenalty=7000
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries General relativity admits\\[2pt]
+a form of classical holography\par}
+\vspace{9pt}
+{\large Christopher R. Brown\par}
+\vspace{3pt}
+{\small Independent Researcher, Morganton, Georgia, USA\\
+\href{mailto:crbrown25@gmail.com}{crbrown25@gmail.com}\par}
+\end{center}
+
+\begin{abstract}
+\normalsize
+\noindent
+How much of a static, spherically symmetric spacetime can we recover by following one electromagnetic mode?
+For two concentric conducting walls of known areas, we retain the product of the angular frequency and half the round-trip light time on the same clock.
+We prove that agreement for one fixed mode on every sufficiently short shell forces agreement for every mode on every shell in the magnetic-parity Dirichlet sector.
+Apart from a constant rescaling of time, the only ambiguity occurs when the optical radii are affine in optical distance with opposite nonzero slopes of equal magnitude.
+A single clock comparison resolves it.
+For smooth profiles, eighth order in the short-shell expansion of the squared product suffices for one dipole mode, whereas sixth order can fail.
+Two radial modes suffice at fourth order.
+We then ask what can be recovered if the observer stays on one sphere.
+The initial slope of the dipole impulse response distinguishes the two exceptional metrics.
+The full response determines the optical radius down to half the recording time in light-travel units.
+With zero cosmological constant and zero radial pressure, Einstein's equations yield a form of classical holography.
+The response on one sphere determines the metric and enclosed mass throughout that interval without a prescribed density profile.
+A family of conformally related interiors shows what remains undetermined when the pressure is free.
+\end{abstract}
+
+\section{Introduction}
+How many cycles of a standing wave elapse while light crosses a cavity? A clock at either
+wall can answer by counting cycles during a round trip and dividing by two. Gravity can
+make the clocks run at different rates. The slower clock measures a higher frequency and
+a shorter elapsed time. The two effects cancel in the count.
+
+Imagine repeating this experiment between concentric spherical walls of known areas. We
+vary both wall positions independently between experiments and hold them fixed during each
+measurement. We follow the same angular multipole and radial mode number throughout. For
+each pair of wall positions we keep only the cycle count, or equivalently the angular frequency
+times half the round-trip time. Could two spacetimes agree on all these counts for one mode
+and disagree for another?
+
+Within the electromagnetic sector studied here, the answer is no. Agreement on every sufficiently
+short shell already forces agreement for every mode on every shell, including wide ones.
+This still leaves a physical ambiguity. In the example in Sec.~\ref{matter}, the radial
+pressure vanishes in one spacetime and is positive in the other, yet even the full set of
+counts agrees. A comparison of clocks at two radii distinguishes the two spacetimes.
+
+\paragraph{What if the observer stays on one sphere?}
+In the first experiment we know the area of every sphere that serves as a wall.
+In Sec.~\ref{fixed} only the outer area is given.
+We drive a dipole pulse at that sphere and record the returning field there.
+The initial slope of the return distinguishes the two metrics above.
+The rest of the signal tells us how the optical geometry varies with depth.
+When the radial pressure vanishes, the radial Einstein equation converts light travel time
+into areal radius.
+We can then ask, for example, how much of the mass lies inside half the outer radius.
+
+\paragraph{Where the difficulty lies.}
+In optical distance $x$ the radial equation has the form $-\psi ''+V\psi =\lambda \psi $
+with Dirichlet conditions. If the optical coordinates of the endpoints were known, even
+a single eigenvalue index $n$ would give the potential at once. For continuous $V$ and optical
+width $L$ the min--max principle gives
+\begin{equation}
+\lim_{L\downarrow 0}\frac{L^2\lambda_n(x,x+L)-n^2\pi^2}{L^2}=V(x).
+\end{equation}
+
+In our experiment the squared product gives $L^2\lambda_n$. The wall areas tell us the areal
+radii, yet the optical length $L$ depends on the unknown metric. The first correction to
+$n^2\pi^2$ determines the radial metric coefficient in areal coordinates. Any two candidate
+potentials must then satisfy $V_1=(f')^2(V_2\circ f)$, where the unknown increasing map
+$f$ matches points of equal areal radius.
+
+Theorem~\ref{rigidity} in Appendix~\ref{appa} classifies all such maps that preserve the
+squared product for one fixed index. Either the optical coordinates differ by a shift and
+a constant change of scale, or a reciprocal map relates two inverse-square potentials. In
+the latter case, rescaling each shell to unit length makes the two potentials mirror images.
+Exchanging the Dirichlet walls preserves every eigenvalue. Theorem~\ref{one} gives the corresponding
+classification of spacetime metrics.
+
+\paragraph{Why another mode is useful.}
+The answer changes if we keep only the first few terms of the short-shell expansion. At
+fourth order, one mode gives a single equation for two optical quantities. A second radial
+mode separates them. With one mode, the sixth- and eighth-order terms impose further constraints.
+Proposition~\ref{prop4} shows why stopping at sixth order can fail even for analytic metrics.
+There is also an alternative to extracting those higher coefficients. Given the lower coefficient
+functions at every center, one exact reading on a short shell leaves at most four candidates.
+A second shell, chosen using their predictions, distinguishes all candidates that the full
+family of products can distinguish (Proposition~\ref{adaptive}). The two readings supplement
+a continuum of data.
+
+\begingroup
+\paragraph{Related work.}
+In the longitudinal geometric-optics model of Rätzel et al.~\cite{ref1}, the product of
+angular frequency and radar time is $n\pi $. Our spherical Maxwell equation retains a positive
+angular potential. The departure from $n\pi $ carries the geometric information. Kurylev,
+Lassas, and Somersalo~\cite{ref2} recover geometry and electromagnetic parameters from a
+time-dependent boundary admittance map. Völkel and Kokkotas~\cite{ref3} use semiclassical
+methods and trapped axial quasinormal modes to infer stellar potentials. In our two-wall
+experiment each configuration supplies one real, dimensionless resonance product.
+
+Isozaki and Korotyaev~\cite{ref4} use spectral sequences and, in the general setting, norming
+constants for a surface of revolution. They recover the length of a fixed meridian interval
+from the large-index asymptotics. De Hoop, Ilmavirta, and Katsnelson~\cite{ref5} study deformations
+preserving the Neumann spectrum under the Herglotz condition and geometric restrictions.
+Our result compares two metrics directly and allows extrema of the optical radius. Borisov
+and Freitas~\cite{ref6} obtain small-domain expansions for balls centered at a pole. Our
+shells shrink about arbitrary interior spheres.
+
+Single eigenvalue functions also occur in one-dimensional inverse problems. Lassaut et al.~\cite{ref7}
+study a radial eigenvalue as a function of the known outer radius, with the inner endpoint
+fixed at the origin. Here both endpoints vary, and the data omit the optical distance between
+them. McLaughlin~\cite{ref8} uses eigenfunction zeros as data, while Zhao, Qi, and Chen~\cite{ref9}
+vary a point interaction to obtain a first eigenvalue function. Kong and Zettl~\cite{ref10}
+analyze how eigenvalues depend on endpoints. We exploit that dependence by fixing two different
+left endpoints to prove regularity of the unknown coordinate map. Coordinate freedom also
+occurs in inverse problems based on spectral measures, as in Eckhardt et al.~\cite{ref11}.
+
+Bogdanov and Demkov~\cite{bogdanov} developed a method to reconstruct static
+isotropic fluid interiors from scattering data at infinity. In Sec.~\ref{fixed} we drive a
+Maxwell dipole on a sphere of known area and record its response for a finite time.
+We allow anisotropic stress and impose zero radial pressure to recover the areal radius
+at each observed depth.
+
+\endgroup
+\section{The experiment and the uniqueness theorem}
+
+\subsection{Geometry and clocks}
+Work in units $G=c=1$ on a connected open interval $I\subset(0,\infty )$ of areal radii. Write
+\begin{equation}
+\label{metric}
+ds^2=-N(r)^2dt^2+B(r)dr^2+r^2d\Omega^2,\qquad N,B>0.
+\end{equation}
+The sphere labeled $r$ has area $4\pi r^2$. The lapse $N$ relates proper time on a static
+clock to coordinate time by $d\tau =N\,dt$. The areal radius labels the walls. We use two
+more radial coordinates to separate what the experiment determines from what remains unknown.
+Define
+\begin{equation}
+\label{coordinates}
+u=\log(r/r_*),\qquad dy=\sqrt B\,du,\qquad \rho =\frac rN,\qquad dx=\rho \,dy,\qquad g(y)=\log(\rho_*/\rho ).
+\end{equation}
+Here $r_*,\rho_*$ are positive reference lengths. Both $x$ and $y$ increase outward. Light
+travels in the optical metric $dx^2+\rho^2d\Omega^2$ at unit speed in $t$. We call $x$ optical
+distance and $\rho $ optical radius. The dimensionless coordinate $y$ depends on $B$ alone.
+Converting an interval in $y$ to its optical length requires $\rho $, which also depends
+on the lapse. Adding a constant to $g$ multiplies $N$ by a constant, a change of the time
+coordinate. We identify metrics under this freedom.
+
+We take the metric to be smooth for the classical field calculations. The exact inverse
+statement for the radial equation requires only continuous positive $B,N$. We specify additional
+differentiability when using expansions or stresses.
+
+\subsection{One electromagnetic sector}
+Place perfectly conducting test walls at $r_-<r_+$ with negligible backreaction. Assume
+source-free Maxwell propagation with the vacuum constitutive law and the same background
+on overlapping shells. On the unit sphere, with covariant derivative $D$, let $X=*_{S^2}dY_{\ell m}$
+for a scalar spherical harmonic with $\ell \geq 1$. Then $D_AX^A=0$ and $D_B(dX)^{BA}=-\ell(\ell +1)X^A$.
+Take the magnetic-parity vector potential $e^{-i\omega t}\psi(x)X$. In the coordinates $(t,x)$
+the radial part of the metric is $N^2(-dt^2+dx^2)$. In $\partial_\mu(\sqrt{-\det g_{\alpha \beta }}\,F^{\mu A})=0$
+the metric factors cancel in the time and radial terms. The angular term carries $N^2/r^2$.
+Vanishing tangential electric field sets $\psi =0$ at each wall for $\omega \ne 0$. Thus,
+with $x_\pm =x(r_\pm )$,
+\begin{equation}
+\label{wave}
+-\psi ''(x)+\frac{\ell(\ell +1)}{\rho(x)^2}\psi(x) =\omega^2\psi(x),\qquad \psi(x_-)=\psi(x_+)=0 .
+\end{equation}
+This is the spin-one potential of Ref.~\cite{ref12}, with $G=N^2$ and $H=r^2$
+in that notation. The resonance results below concern this sector and boundary condition.
+Although the tangential electric field vanishes at a wall, $\psi '$ cannot vanish there
+for a nontrivial mode, by uniqueness of the initial value problem. The tangential magnetic
+field thus provides a way to identify the frequency. We assume ideal access to that frequency
+and an independent radial timing signal with negligible reflection delay.
+
+Let $L=x_+-x_-$ and order positive frequencies by $n=1,2,\ldots $ at fixed $\ell $. The
+clock at either wall $r_i$ measures angular frequency $\omega_{\ell n}/N(r_i)$ and half
+the round-trip proper time $T_i=N(r_i)L$. Retain only
+\begin{equation}
+\label{product}
+P_{\ell n}(r_-,r_+)=\frac{\omega_{\ell n}}{N(r_i)}T_i=\omega_{\ell n}L .
+\end{equation}
+The cycle count is $P_{\ell n}/(2\pi )$. Both measurements must use the same clock. We write
+$P_n=P_{1n}$ for the dipole sector.
+
+An independent clock comparison between two fixed radii $r_v<r_w$, with $v=y(r_v)$ and $w=y(r_w)$, gives
+\begin{equation}
+\label{clock}
+Z_{vw}=\frac{\nu_{\rm emitted}(r_v)}{\nu_{\rm received}(r_w)} =\frac{N(r_w)}{N(r_v)},\qquad g(w)-g(v)=\log Z_{vw}-\log(r_w/r_v).
+\end{equation}
+The ratio follows from conservation of the Killing energy of the photon.
+
+\subsection{What exact agreement means}
+The readings in the next theorem are exact. A mode is fixed, but the wall positions range
+over a continuum. We require only positive continuous $N,B$ for the radial problem~\eqref{wave}.
+
+\begin{theorem}[One-mode uniqueness]\label{one}
+Fix any $\ell \geq 1$ and $n\geq 1$. Suppose that each point of $I$ has a neighborhood in
+which two metrics give the same $P_{\ell n}$ for every ordered pair of distinct wall radii.
+Then $B_1=B_2$. In a common $y$ coordinate, either $g_1-g_2$ is constant or
+\begin{equation}
+\label{pair}
+g_1(y)=C_1+\sigma y,\qquad g_2(y)=C_2-\sigma y,\qquad \sigma \ne 0 .
+\end{equation}
+Conversely, with common $B$, either case gives identical products on every shell in $I$
+for every $\ell ,n$ in~\eqref{wave}. In the second case, knowing whether $Z_{vw}>r_w/r_v$
+for any one pair $r_v<r_w$ determines which metric is present.
+\end{theorem}
+
+The exceptional case has a simple interpretation. Since $dx/dy=\rho $ and $d\rho /dy=-\rho g'$,
+the two optical radii in~\eqref{pair} have constant slopes $-\sigma $ and $+\sigma $ in
+their respective optical distances. One radius increases outward while the other decreases.
+\begin{proof}
+Write $K=n^2\pi^2$ and $\Lambda =\ell(\ell +1)$. Upon rescaling the optical interval to
+unit length, the eigenvalue is $P_{\ell n}^2$. Comparison with constant potentials gives
+\begin{equation}
+\Lambda L^2\min \rho^{-2}\leq P_{\ell n}^2-K \leq \Lambda L^2\max \rho^{-2},
+\end{equation}
+with both extrema over the shell. Since $L/(u_+-u_-)\to \rho(r)\sqrt{B(r)}$ as the two walls
+approach $r$, we recover
+\begin{equation}
+\label{recoverB}
+B(r)=\lim_{r_\pm \to r}\frac{P_{\ell n}^2-K}{\Lambda(u_+-u_-)^2}.
+\end{equation}
+This determines $y$ up to translation and fixes the compactness $2m(r)/r=1-1/B(r)$ by the
+geometric definition of spherical mass~\cite{ref13}.
+
+Match equal areal radii by $f=x_2\circ x_1^{-1}$. This is an increasing homeomorphism of
+the optical intervals. Set $V_i(x_i)=\Lambda /\rho_i(x_i)^2$. The hypothesis is exactly
+that of Theorem~\ref{rigidity} in Appendix~\ref{appa}, since the reading there equals $P_{\ell n}^2$.
+In its affine case $f(x)=ax+t_0$ gives $\rho_2=a\rho_1$ at matching radii. In its reciprocal
+case each $\rho_i$ is $\sqrt{\Lambda /k}$ times the distance to its respective pole, for
+the same $k>0$. By~\eqref{eq:A3} the signed distances of matching points from the poles
+have a constant negative product. Since
+\begin{equation}
+\label{optder}
+g'(y)=-\frac{d\rho }{dx},
+\end{equation}
+this gives~\eqref{pair}.
+
+A constant rescaling of time preserves~\eqref{product}. In~\eqref{pair}, fix any $y$ interval
+$[p,q]$. There is a constant $a>0$ depending on the shell such that $\rho_1(y)=a\rho_2(p+q-y)$.
+Hence $L_1=aL_2$ and the two fractional optical positions are complementary under this reflection.
+On the unit optical interval the potentials $\Lambda L_i^2/\rho_i^2$ are reflections of
+one another, for every $\ell $. Reflection exchanges the two Dirichlet walls and preserves
+every eigenvalue. Finally,~\eqref{clock} gives opposite differences $\pm \sigma(w-v)$, which
+proves the comparison claim.
+\end{proof}
+
+Endpoint information can also resolve the ambiguity. For example, suppose the observed interval
+extends to a regular center with finite positive limiting lapse in both metrics. There both
+optical radii tend to zero, whereas~\eqref{pair} makes $\rho_1\rho_2$ a positive constant.
+
+\section{What a second mode adds}
+For clarity we now use dipoles and write $K_n=n^2\pi^2$. Once~\eqref{recoverB} has fixed
+$y$, choose shell endpoints $y_0\pm h/2$. Throughout this section $h$ is width in $y$ and
+primes on $g$ are $y$ derivatives. Here we ask what survives if we discard all terms beyond
+a specified power of $h$ in $P_n^2$. We retain the coefficients as functions of the center
+$y_0$.
+
+\begin{lemma}[Fourth-order data]\label{fourth}
+If $g\in C^2$, set $A=(g')^2$ and $b=g''$. Then
+\begin{equation}
+\label{expansion}
+P_n^2=K_n+2h^2+2h^4 E_n(y_0)+o(h^4),\qquad E_n=\frac{A}{12}-\frac{3A+b}{2K_n}.
+\end{equation}
+The remainder is locally uniform in the center and is $O(h^6)$ if $g\in C^4$.
+\end{lemma}
+\begin{proof}
+Put $a=g'(y_0)$, $\rho_0=\rho(y_0)$ and $t=(x-x_-)/L-1/2$. Integrating $\rho =\rho_*e^{-g}$ gives
+\begin{equation}
+L=\rho_0h\left(1+\frac{a^2-b}{24}h^2+o(h^2)\right ),\qquad y(t)-y_0=ht+\frac{ah^2}{2}(t^2-1/4)+O(h^3).
+\end{equation}
+For the second formula, put $q=(y-y_0)/h$ and expand $t+1/2=\int_{-1/2}^q\rho(y_0+hz)\,dz/\int_{-1/2}^{1/2}\rho(y_0+hz)\,dz$
+through the linear term in $h$, then invert. The rescaled potential $V_h=2L^2/\rho(y(t))^2$
+satisfies
+\begin{equation}
+\frac{V_h}{2h^2} =1+2aht+h^2\left [(3a^2+b)t^2-\frac{a^2}{6}-\frac b{12}\right ]+o(h^2).
+\end{equation}
+After removing the constant $2h^2$, the perturbation is $O(h^3)$ in the uniform norm. The
+simple Dirichlet eigenvalue thus equals $K_n$ plus the average of $V_h$ against $1-\cos(2n\pi(t+1/2))$,
+up to $O(h^6)$ by the perturbation argument in Appendix~\ref{appa}. The first and second
+moments are $0$ and $1/12-1/(2K_n)$. This gives~\eqref{expansion}. For $C^4$ profiles the
+integral quotient and its inverse are $C^4$ in signed $h$ at zero. The average of $V_h/(2h^2)$
+is even by reflection, so the next error in the average is $O(h^4)$. These estimates are
+uniform on compact subintervals by positivity and uniform continuity of the derivatives
+used.
+\end{proof}
+
+\subsection{Two modes at fourth order}
+From the first two radial modes we obtain
+\begin{equation}
+\label{two}
+A=4(4E_2-E_1),\qquad b=\frac{8\pi^2}{3}(E_2-E_1)-3A .
+\end{equation}
+Any two distinct radial indices also work because their $1/K_n$ differ. Changing only $\ell $
+gives no new fourth-order information. It scales the $h^2$ and $h^4$ terms of~\eqref{expansion}
+by the same factor $\ell(\ell +1)/2$, since nonlinear perturbation terms first enter at
+order $h^6$ or higher.
+
+In optical distance these quantities take the form
+\begin{equation}
+\label{optical}
+A=\left(\frac{d\rho }{dx}\right )^2,\qquad b=-\rho \frac{d^2\rho }{dx^2}.
+\end{equation}
+
+To reconstruct $g$, choose a reference point $v$ and write
+\begin{equation}
+\label{integrate}
+g(y)-g(v)=a_v(y-v)+\int_v^y(y-t)b(t)\,dt,\qquad a_v=\pm \sqrt{A(v)} .
+\end{equation}
+Retain the choices with $(g')^2=A$ throughout the interval. If two profiles survive, equality
+of $b$ makes their derivatives differ by a constant. If the constant is nonzero, equality
+of $A$ makes their derivatives sum to zero everywhere. Both derivatives are then constant
+and opposite. This proves the two-mode result independently of the higher-order argument.
+
+\subsection{The freedom left by one fourth-order coefficient}
+For a fixed $n$ put $\kappa =3-K_n/6$, which is nonzero. Equation~\eqref{expansion} gives
+\begin{equation}
+\label{riccati}
+g''+\kappa(g')^2=-2K_n E_n,\qquad U''+2K_n\kappa E_n U=0,\qquad U=e^{\kappa g}.
+\end{equation}
+Normalize $g(v)=0$. All solutions come from $U=U_0+cU_1>0$ on the interval, where the initial
+data $(U,U')$ for $U_0,U_1$ at $v$ are $(1,0)$ and $(0,1)$, respectively. The whole fourth-order
+inverse problem for one mode is therefore reduced to one real constant.
+
+This constant can represent a physical difference. Set $B=3$, $y=\sqrt 3\log(r/r_*)$, and take
+\begin{equation}
+\label{counter}
+g_c(y)=\kappa^{-1}\log(1+cy)
+\end{equation}
+on $|y|<1/c_{\max }$ with $0\le c\le c_{\max }$ and $c_{\max }>0$. Every member has $E_n=0$.
+For the fundamental mode $n=1$, equation~\eqref{two} gives $E_2(0)=c^2/(16\kappa^2)$. Distinct
+positive $c$ give inequivalent metrics with different second-mode data. Since $g_c'(y)=c/[\kappa(1+cy)]$,
+all admissible positive $c$ give the same answer to the binary comparison in Theorem~\ref{one}
+for any fixed $n$. Section~\ref{matter} verifies that the example can satisfy the dominant
+energy condition. Thus one mode at fourth order fails on unrestricted annuli, even with
+that binary comparison.
+
+\subsection{A clock ratio or a single calibrated time}
+\begin{proposition}\label{prop3}
+Let $g\in C^2$ and $v<w$. For compatible data, the functions $B$ and $E_n$ for one fixed
+$n$ determine $N$ up to a constant factor if one also knows either $Z_{vw}$ or the calibrated
+half-return time $T_v$ at the inner wall of one shell $[v,w]$.
+\end{proposition}
+\begin{proof}
+A clock ratio fixes $U(w)=(Z_{vw}r_v/r_w)^\kappa $ for $U(v)=1$. For any positive solution
+with this normalization, the Wronskian gives $(U_1/U)'=1/U^2$. Hence $U_1(w)>0$, and $c$
+is unique.
+
+For the second observation the known areal label supplies the length unit. Directly from $dx=\rho \,dy$,
+\begin{equation}
+\label{timing}
+\frac{T_v}{r_v}=\int_v^w e^{g(v)-g(y)}\,dy =\int_v^w [U_0(y)+cU_1(y)]^{-1/\kappa }\,dy .
+\end{equation}
+Since $U_1(y)>0$ on $(v,w]$, the integral is strictly monotone in $c$ on the admissible
+interval. It also fixes $c$ uniquely.
+\end{proof}
+
+For the exceptional pair~\eqref{pair}, take $\sigma >0$ and put $\Delta =w-v$. For slopes
+$+\sigma $ and $-\sigma $, respectively,~\eqref{timing} gives
+\begin{equation}
+\label{timecomparison}
+\frac{T_v^{(+)}}{r_v}=\frac{1-e^{-\sigma \Delta }}{\sigma } < \Delta < \frac{e^{\sigma \Delta
+}-1}{\sigma }=\frac{T_v^{(-)}}{r_v}.
+\end{equation}
+One clock at the inner wall therefore suffices if we record whether $T_v/r_v<\Delta$.
+
+\subsection{How far one mode must be expanded}
+\begin{proposition}\label{prop4}
+For smooth $g$, common $B$ and equality of the coefficients of $P_n^2$ through order eight
+at every center imply the alternatives in Theorem~\ref{one}. Agreement through order six
+can fail to do so even for analytic metrics.
+\end{proposition}
+\begin{proof}
+In Appendix~\ref{appa} the common coordinate for dipoles is $s=\sqrt 2\,y$ up to translation.
+Thus the width there is $\sqrt 2\,h$. With $X(s)=x_1$, $Y(s)=x_2$ we have $p=X''/X'=-g_1'(y)/\sqrt 2$
+and $q=Y''/Y'=-g_2'(y)/\sqrt 2$, where the derivatives of $X,Y$ use $s$. For smooth profiles
+the argument starting at~\eqref{eq:A15} uses only the coefficients of orders four, six and
+eight. On a component where $d=(p-q)/2$ is nonzero, it forces $m=(p+q)/2=0$ and $d$ constant.
+Continuity gives the same global alternatives.
+
+To show that sixth order can fail, fix $n$ and use the constants of~\eqref{eq:A22} and~\eqref{eq:A31},
+given explicitly in Secs. S1 and S2 of the supplementary material at $z=K_n$. Solve the
+polynomial system
+\begin{equation}
+d'=\beta md,\qquad m''=m(am'+bm^2+cd^2+e), \qquad m(0)=d(0)=1,\quad m'(0)=0
+\end{equation}
+in $s$. There is a local analytic solution with $md\ne 0$. Take $B=3$ and set
+\begin{equation}
+g_1(y)=-\int_0^{\sqrt 2 y}(m+d)\,ds,\qquad g_2(y)=-\int_0^{\sqrt 2 y}(m-d)\,ds .
+\end{equation}
+Then $p=m+d$ and $q=m-d$. The fourth- and sixth-order differences vanish identically. Indeed,
+on $d\ne 0$, the first equation is equivalent to fourth-order agreement. After its substitution
+the sixth-order difference is a nonzero constant times $d$ times the residual of the second
+equation, as shown in Appendix~\ref{appa}. Neither $d=0$ nor $m=0$ holds. The two metrics
+are therefore outside both alternatives.
+\end{proof}
+
+There is also a way to avoid estimating the sixth and eighth coefficients. Suppose the functions
+$B$ and $E_n$ are already known. One exact product of the same dipole mode on a sufficiently
+short shell leaves at most four choices of the initial slope in~\eqref{riccati}. A second
+shell can then be chosen so that its predicted values differ for all distinguishable candidates.
+Proposition~\ref{adaptive} proves this for $C^2$ profiles and shows that one shell can fail
+even for analytic profiles. These readings are additional to the continuum of observations
+used to recover $B,E_n$.
+
+\subsection{Sensitivity of the fourth-order formulas}
+For known $h$, an absolute error at most $\epsilon $ in each squared product produces at
+most $\epsilon /(2h^4)$ error in the quotient $(P_n^2-K_n-2h^2)/(2h^4)$. Its contributions
+to the errors in $A,b$ in~\eqref{two} are bounded by $10\epsilon /h^4$ and $(30+8\pi^2/3)\epsilon /h^4$,
+respectively. For $C^4$ profiles the finite-width bias is $O(h^2)$. Balancing these orders
+suggests $h$ of order $\epsilon^{1/6}$ when the coordinate and all other inputs are exact.
+
+On a compact $y$ interval of length $D$ containing $v,w$, suppose two solutions satisfy
+$|g_i'|\le M$ and their $E_n$ differ by at most $\eta $ uniformly. If their logarithmic
+clock ratios differ by at most $\delta $, then
+\begin{equation}
+\label{stability}
+\|g_1'-g_2'\|_\infty \le e^{2|\kappa |MD}\left(\frac{\delta }{w-v}+2K_nD\eta \right ).
+\end{equation}
+Indeed, the mean value theorem gives a point between the clocks where the derivative difference
+is at most $\delta /(w-v)$ in magnitude. Subtract~\eqref{riccati} and integrate from that
+point with integrating factor $e^{\kappa(g_1+g_2)}$. The exponential in~\eqref{stability}
+bounds the ratio of two such factors. Both estimates assume the same recovered coordinate.
+Error in $B$ also affects the wall positions in $y$ and the subtracted $2h^2$.
+
+\section{What the products determine physically}\label{matter}
+
+\subsection{Pressure anisotropy and an indistinguishable pair}
+The optical reconstruction uses no gravitational field equation. To interpret it in terms
+of matter we now impose Einstein's equations. Assume zero cosmological constant and sufficient
+differentiability for the classical stress tensor. Write $\varepsilon ,p_r,p_t$ for the
+energy density and radial and tangential pressures in the static orthonormal frame. Let
+$\Phi =\log N$, $\alpha =\Phi_u$ and $B_u=dB/du$. The spherical equations for~\eqref{metric}
+are~\cite{ref14}
+\begin{align}
+8\pi r^2\varepsilon &=1-\frac 1B+\frac{B_u}{B^2},& 8\pi r^2p_r&=\frac{1+2\alpha }{B}-1,\label{stress}\\ 8\pi r^2p_t&=\frac 1B\left(\Phi_{uu}+\alpha^2-\frac{B_u}{2B}(1+\alpha )\right ).\notag
+\end{align}
+Using $\alpha =1+\sqrt B\,g'$ and $\Phi_{uu}=Bb+B_ug'/(2\sqrt B)$ gives
+\begin{equation}
+\label{anisotropy}
+8\pi r^2(p_t-p_r)=b+A+1-\frac 2B-\frac{B_u}{B^2}.
+\end{equation}
+The terms linear in the optical slope cancel. Hence the exact single-mode data determine
+the pressure difference even for the two profiles in~\eqref{pair}. Two fourth-order coefficients
+give it directly by~\eqref{two}.
+
+Take $B=13/5$ and $N=(r/r_*)^\alpha $ for $\alpha =4/5$ and $6/5$. The derivatives $g'$
+are $-1/\sqrt{65}$ and $1/\sqrt{65}$, respectively. The two triples $8\pi r^2(\varepsilon ,p_r,p_t)$
+are
+\begin{equation}
+\left(\frac 8{13},0,\frac{16}{65}\right ),\qquad \left(\frac 8{13},\frac 4{13},\frac{36}{65}\right ).
+\end{equation}
+In both cases $\varepsilon >|p_r|,|p_t|$. The dominant energy condition therefore allows
+the exact ambiguity. All products agree, yet the radial pressure vanishes only in the first
+metric. In both, the scaled difference $8\pi r^2(p_t-p_r)$ equals $16/65$.
+
+The fourth-order example~\eqref{counter} also admits such matter. At $c=0$ its scaled triple
+is $(2/3,0,1/3)$. The strict inequalities persist on a fixed compact annulus about $y=0$
+for all sufficiently small $c$ by continuity.
+
+\subsection{Location and stability of circular light rays}
+This application uses the optical geometry alone. In the equatorial plane a light ray obeys
+\begin{equation}
+\dot x^2+\frac{J^2}{\rho^2}=1,\qquad J=\rho^2\dot \phi , \qquad \ddot x=J^2\rho^{-3}\frac{d\rho }{dx},
+\end{equation}
+where dots denote derivatives with respect to $t$. A circular null orbit occurs exactly
+at $A=0$, with $J^2=\rho^2$ there~\cite{ref15}. Linearizing the radial equation and using~\eqref{optical}
+gives
+\begin{equation}
+\label{orbit}
+\delta \ddot x=-\frac{b}{\rho^2}\,\delta x .
+\end{equation}
+Thus $b>0$ gives radial stability at linear order and $b<0$ instability. For $b=0$ the linear
+test is inconclusive. In the unstable case the Lyapunov exponent divided by the orbital
+angular frequency is $\sqrt{-b}$~\cite{ref16}. When Einstein's equations apply,~\eqref{stress}
+at the orbit gives $b=8\pi r^2(\varepsilon +p_t)-1$, in accord with the light-ring criterion
+in Ref.~\cite{ref17}.
+
+If the orbit is known independently, even one fourth-order coefficient gives $b=-2K_nE_n$
+there. Two modes have the advantage that the common term $2h^2$ cancels before division.
+In fact, at any center,
+\begin{equation}
+\label{Q}
+Q(h)=\frac{4\pi^2}{3h^4}\big(P_2^2-P_1^2-3\pi^2\big ) \ \longrightarrow \ 3A+b .
+\end{equation}
+At a circular orbit the limit is $b$. To see that its sign can carry information independent
+of the entire leading profile, take $B=3$ and $g_\pm =\pm a y^2/2$ with $0<a<1/3$. Both
+metrics have the same $A=a^2y^2$ and a circular orbit at $y=0$, with opposite $b=\pm a$.
+At that sphere their scaled stress triples are $(2/3,0,1/3\pm a)$, so both obey the strict
+dominant energy inequalities in a neighborhood.
+
+\subsection{A numerical check on two annuli}
+We test whether $Q$ at finite widths reproduces the opposite stability signs in two geometries.
+Choose a sphere of radius $r_0$. Compare a Schwarzschild annulus of mass $M=r_0/3$ with
+an annulus having $p_r=0$ and $m(r)=r^2/(2H)$, where $H=3r_0/2$. We call the latter the
+area profile because the enclosed mass is proportional to the sphere's area. For this profile,~\eqref{stress}
+gives $N^2=B$ after time normalization. Explicitly,
+\begin{align}
+\text{Schwarzschild}\quad & B=(1-2M/r)^{-1},& N^2&=1-2M/r,\label{metrics}\\ \text{area profile}\quad & B=(1-r/H)^{-1},& N^2&=(1-r/H)^{-1}.\notag
+\end{align}
+At $r_0$ both metrics have $2m/r=2/3$, $B=3$ and $\Phi_u=1$. In particular both have a circular
+null orbit there. Direct differentiation gives $\Phi_{uu}=-3$ and $+3$, respectively, hence
+$b=-1$ and $+1$. The $B$ profiles away from $r_0$ differ, so the leading data already distinguish
+these two metrics.
+
+\begin{table}[htb]
+\centering
+\caption{Values of $Q(h)$ at the common orbit radius $r_0$. Both $h$ and $Q$ are dimensionless.
+Each column uses widths in that metric's own $y$ coordinate. The final row follows analytically
+from~\eqref{Q}.}
+\label{tab:orbit}
+\smallskip
+\tagpdfsetup{table/header-rows={1}}
+\begin{tabular}{@{}rcc@{}}
+\toprule
+Width $h$ & $Q$ in Schwarzschild vacuum & $Q$ in the area profile \\
+\midrule
+0.400 & $-1.014080$ & $0.992465$ \\
+0.200 & $-1.003479$ & $0.998131$ \\
+0.100 & $-1.000867$ & $0.999534$ \\
+0.050 & $-1.000217$ & $0.999883$ \\
+0.025 & $-1.000054$ & $0.999971$ \\
+$h\downarrow 0$ & $-1$ & $+1$ \\
+\bottomrule
+\end{tabular}
+\TableSummary{With successive halvings of the shell width, Q tends to minus one in Schwarzschild vacuum and plus one in the area profile. Both signs are correct at all five widths.}
+\end{table}
+
+As the width is halved, $Q$ approaches $-1$ from below in vacuum and $+1$ from below in
+the area profile (Table~\ref{tab:orbit}). The signs agree with the stability test even at
+the largest width. We computed the two eigenvalues directly from~\eqref{metrics} by projecting
+the radial equation onto 24 sine functions. We used 96 Gauss--Legendre nodes and 40 decimal
+digits of working precision. Reducing the calculation to 12 functions and 48 nodes changed
+$Q$ by at most $2.87\times 10^{-10}$. A separate calculation by shooting from the inner
+wall agreed with all ten higher-resolution values to within $3.3\times 10^{-12}$ in $Q$.
+These comparisons test numerical consistency. The limiting signs follow from the analytic
+expansion.
+
+\clearpage
+\section{Reconstructing the interior from one fixed sphere}\label{fixed}
+
+Both wall areas enter the limit~\eqref{recoverB}. Can we recover the mass profile if we
+know only the outer area? We now keep a single sphere at areal radius $R$ and replace the
+passive conductor by an active surface. We prescribe the magnetic-parity dipole amplitude
+there and measure its inward normal derivative. This experiment gives a function of time.
+For comparison, Sec.~S8 of the supplementary material treats a single calibrated frequency
+when the area profile is assumed in advance.
+
+Normalize $N(R)=1$ so that $t$ is wall proper time. Let $z=x(R)-x$ be inward light travel
+time. In these coordinates~\eqref{metric} becomes
+\begin{equation}\label{optgeom}
+ ds^2=N(z)^2\big[-dt^2+dz^2+\rho(z)^2d\Omega^2\big],\qquad r=N\rho,\qquad
+ \rho(0)=R .
+\end{equation}
+With the propagation assumptions of Sec.~2.2, the time-dependent version of~\eqref{wave}
+for an initially quiet field $U$ gives the causal impulse experiment
+\begin{equation}\label{impulse}
+ U_{tt}-U_{zz}+q(z)U=0,\qquad q=2/\rho^2,\qquad
+ U(0,t)=\delta(t),\qquad U_z(0,t)=-\delta'(t)+D(t).
+\end{equation}
+Here $D$ denotes the regular return for $t>0$, extended by zero to negative time.
+For a smooth causal input $f$ the measured derivative is $-f'+D*f$ by superposition.
+
+\begin{theorem}[Interior reconstruction]\label{pulse}
+Suppose the metric is smooth with $N,B>0$ and $r>0$ from the wall to beyond optical depth
+$Z$, with no intervening boundary. The exact response $D$ on $0<t<2Z$ determines
+$\rho(z)$ for $0\le z\le Z$. If Einstein's equations hold with zero cosmological constant
+and $p_r=0$, it also determines $r(z)$, the metric, enclosed mass and energy density there.
+Without a restriction on the stress tensor, distinct interiors can give the same response.
+\end{theorem}
+
+\begin{proof}
+Recovering $q$ is the classical one-dimensional inverse wave problem~\cite{ref18}.
+We give the integral equations to fix the normalization and exhibit the depth dependence.
+Set $a=(t+z)/2$, $b=(t-z)/2$ and write
+$U=\delta(t-z)+\mathbf{1}_{t\ge z}W(a,b)$.
+Since $\partial_t^2-\partial_z^2=\partial_a\partial_b$ and
+$\delta(t-z)=\delta(b)/2$, matching the regular and singular terms gives
+\begin{equation}\label{goursat}
+ W_{ab}=-q(a-b)W,\qquad W(a,a)=0,\qquad
+ W(a,0)=-\tfrac12\int_0^a q(v)\,dv .
+\end{equation}
+For smooth $q$ this system has a smooth solution on $0\le b\le a\le Z$. Indeed, integrating
+first in $b$ and then in $a$ gives $W(a,b)=-\tfrac12\int_b^a q(v)\,dv
+-\int_b^a\int_0^b q(v-y)W(v,y)\,dy\,dv$. Successive substitutions converge uniformly
+since the $k$th iterate of the integral operator has norm at most
+$(Z^2\|q\|_\infty)^k/k!$ by ordering the $v$ variables. Differentiation gives smoothness.
+
+The wall condition gives $W_a+W_b=0$ on the diagonal. Thus $J=W_a$ satisfies
+$J(a,a)=D(2a)$. Integrating first in $b$ and then in $a$ yields, for $0\le b\le a\le Z$,
+\begin{equation}\label{volterra}
+\begin{aligned}
+ J(a,b)&=D(2a)+\int_b^a q(a-y)W(a,y)\,dy,\\
+ W(a,b)&=\int_b^a J(v,b)\,dv,\qquad q(a)=-2J(a,0).
+\end{aligned}
+\end{equation}
+Endpoint values are one-sided limits. For two compatible solutions put
+$E(a)=\max_{0\le b\le a}|J_1(a,b)-J_2(a,b)|$. The second line bounds the differences in
+$W$ and $q$ by $\int_0^a E(v)\,dv$ and $2E(a)$, respectively. For equal data the first line
+therefore gives $E(a)\le (2\|W_1\|_\infty+Z\|q_2\|_\infty)\int_0^a E(v)\,dv$.
+Gronwall's inequality gives $E=0$. Existence follows from the assumed forward solution.
+We now know $\rho=\sqrt{2/q}$.
+
+To recover the area of each sphere, put $v=B^{-1/2}>0$ and $s=-\rho_z$.
+Since $r_z=-Nv$, differentiating $r/N$ gives $s=v(1-\alpha)$, where
+$\alpha=rN_r/N$. At $p_r=0$, Eq.~\eqref{stress} gives $1+2\alpha=B$. Hence
+\begin{equation}\label{root}
+ 2s=3v-v^{-1},\qquad v=\frac{s+\sqrt{s^2+3}}{3}.
+\end{equation}
+The other root is negative. Integrating $r_z/r=-v/\rho$ from the known outer radius gives
+\begin{equation}\label{radius}
+ r(z)=R\exp\!\left[-\int_0^z\frac{v(y)}{\rho(y)}\,dy\right],\qquad
+ N=\frac r\rho,\quad B=v^{-2},\quad m=\frac r2(1-v^2).
+\end{equation}
+Since $r_z<0$, we may use $r$ as coordinate and recover
+$\varepsilon=(dm/dr)/(4\pi r^2)$ by~\eqref{stress}.
+The formula remains regular at an extremum of $\rho$. In fact $s=0$ gives $2m/r=2/3$,
+the circular orbit condition of Sec.~4.2 for this pressure law.
+
+Finally, let $h\ge0$ be smooth, nonzero and supported in $(0,Z)$ away from both ends.
+Multiply $N$ and $r$ in~\eqref{optgeom} by $1+\eta h$ with $\eta>0$ small enough to
+preserve $r_z<0$. The potential, wall clock and boundary data in~\eqref{impulse} are
+unchanged, yet the proper radial distance between the same two bounding spheres
+increases by $\eta\int_0^Z hN\,dz$. Einstein's equations assign a stress tensor to each
+metric. Starting with the first metric in~(26), even the strict dominant energy
+inequalities persist for small $\eta$ by continuity on the compact support.
+\end{proof}
+
+\subsection{What the first two derivatives measure}\label{early}
+
+The start of the return links the two experiments. By~\eqref{volterra},
+$W(a,b)=-q(0)(a-b)/2+O(a^2)$ uniformly for $0\le b\le a$.
+Substituting at $b=0$ gives
+\begin{equation}\label{earlyq}
+ q(a)=-2D(2a)+\tfrac12 q(0)^2a^2+O(a^3).
+\end{equation}
+Since $q=2/\rho^2$ and $\rho_z=g'(y)$ by~\eqref{optder}, we find
+\begin{equation}\label{slope}
+ D(0^+)=-R^{-2},\qquad R^3D'(0^+)=g'(y(R)).
+\end{equation}
+Thus the sign of $D'(0^+)$ distinguishes the reflected pair~\eqref{pair}.
+More generally, given $B$ and $E_n$ up to the wall, the value of this derivative fixes
+the missing initial slope in~\eqref{riccati}. Neither statement uses a gravitational field equation.
+
+For $p_r=0$ the same slope fixes $m(R)$ by~\eqref{root}--\eqref{radius}.
+The next derivative fixes the local density. Indeed $q_z=4s/\rho^3$, so~\eqref{earlyq}
+gives $R s_z(0)=1-3s_0^2-2R^4D''(0^+)$, where $s_0=s(0)=-R^3D'(0^+)$ and $v_0=v(0)$.
+Differentiating $m=r(1-v^2)/2$ gives $dm/dr=m/r+\rho v_z$. Using~\eqref{root} yields
+\begin{equation}\label{density}
+ 4\pi R^2\varepsilon(R)=\frac{m(R)}{R}
+ +\frac{2\,[1-3s_0^2-2R^4D''(0^+)]}{3+v_0^{-2}}.
+\end{equation}
+
+\subsection{How much mass lies inside half the radius?}\label{test}
+Consider two interiors with $p_r=0$ and the same outer compactness $2m(R)/R=3/4$.
+For the area profile $m(r)/m(R)=(r/R)^2$. In the uniform-density example we take
+$m(0)=0$, so $m(r)/m(R)=(r/R)^3$.
+Both give $R^3D'(0^+)=1/4$, yet~\eqref{density} gives $R^4D''(0^+)=-1/4$ and $-29/32$,
+respectively. Thus the traces agree to first order and separate at second order.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.99\linewidth,alt={Two pulse traces with the same initial slope diverge. At half the wall radius the recovered mass fractions are one quarter for inverse-radius density and one eighth for uniform density.}]{figure1a_1b}
+\caption{A dipole pulse at one fixed sphere. Panel (a) shows the simulated response after
+the impulse. Panel (b) shows the enclosed mass inferred from each trace. Each curve ends
+at the innermost radius accessible with a record of duration $2.2R$, or optical depth $1.1R$.}
+\label{fig:pulse}
+\end{figure}
+
+We used the profiles only to generate noiseless signals and evaluate the errors.
+The inversion received $R$ and the sampled response under the assumptions of
+Theorem~\ref{pulse}. With 1,000 depth intervals it reached $r/R\simeq0.450$ and $0.315$,
+respectively (Fig.~\ref{fig:pulse}). At $r=R/2$ the recovered fractions were
+$0.2499995$ and $0.1249994$, compared with $1/4$ and $1/8$.
+
+The data determine the mass inside the half-radius sphere even though neither pulse
+record reaches the center. Resolving its distribution at every positive radius would
+require data reaching every corresponding depth. On the observed interval, one can
+test the area profile directly. The quantity $(1-v^2)/(2r)=m/r^2$ is constant in the
+first example and proportional to $r$ in the second.
+
+\section{Methods and reproducibility}
+To check the eigenvalue expansion in Appendix~\ref{appa}, we independently inverted the
+coordinate series with SymPy 1.14.0 and compared the coefficients. We computed
+Table~\ref{tab:orbit} with mpmath 1.3.0. For Fig.~\ref{fig:pulse} we solved the forward
+wave problem on a grid five times finer than the grid used to invert~\eqref{volterra}.
+Sections S6 and S7 of the supplementary material give the numerical procedures. The proofs are independent of these
+computations. Recovering mass from $\rho$ requires one derivative and recovering density
+requires two. The noiseless examples give no error bound for noisy measurements.
+
+\newpage
+\paragraph{Use of artificial intelligence.}
+We used OpenAI ChatGPT and OpenAI Codex to explore derivations and counterexamples,
+identify related work and assist with drafting and editing. We used these tools to write
+and run programs to check the higher-order algebra and compare independent numerical
+calculations. OpenAI Codex based on GPT-6 assisted with the proof of
+Proposition~\ref{adaptive}, the fixed-wall reconstruction and the preparation of this
+revision. In recent years, the author has used nearly every OpenAI model available
+to him and many models from other providers. Because this study emerged gradually
+from a broader project spanning eighteen years, the author cannot reliably identify
+every model and version used in its early stages.
+The programs described in the supplementary material produced the numerical results and figure.
+The proofs and reproduction procedures are given explicitly.
+
+\section{Conclusion}
+A single electromagnetic mode, measured on every sufficiently short shell, distinguishes
+everything the full family of frequency--time products can distinguish in the same
+Dirichlet sector. Reversing the normalized optical coordinate exchanges the two walls
+and preserves the spectrum. Two inequivalent metrics can realize this reflection on
+every shell only when their optical radii have opposite constant slopes in optical distance.
+A clock comparison resolves the ambiguity. Even without it, the products locate circular
+light rays, give their linear stability test and, under Einstein's equations, determine
+the pressure difference $p_t-p_r$.
+
+A second radial mode separates the two geometric quantities that enter at fourth order.
+With the leading and fourth-order coefficient functions of one dipole mode, either a
+calibrated travel time or the initial slope of the dipole response recovers the lapse up
+to scale. Alternatively, two additional products of that mode suffice to recover everything
+the normalized spectra determine. The first reading narrows the candidates, whose predictions
+guide the second choice of walls. These statements assume exact data.
+
+\paragraph{Classical holography.}
+We use this term for the recovery of the interior metric from a time record on one
+sphere under the assumptions of Theorem~\ref{pulse}.
+For points in causal contact with the boundary, Engelhardt and Horowitz~\cite{ref19}
+recover the conformal geometry from light-cone cuts. Fan and Yang~\cite{fan}
+identify the same loss of the conformal factor for Maxwell data in four bulk dimensions.
+In our experiment on a finite sphere, the radial Einstein equation with $p_r=0$ fixes
+that factor and hence the physical area at each depth. The argument is classical and
+gives no bound on the number of interior states.
+
+\section*{Supplementary Material}
+Sections S1--S5 give the higher-order algebra and an example attaining the four-candidate
+bound. Sections S6 and S7 reproduce Table~\ref{tab:orbit} and Fig.~\ref{fig:pulse}.
+Section S8 shows what one calibrated resonance determines when the area profile is
+specified in advance.
+
+\newpage
+\section*{Acknowledgments}
+This research received no external funding.
+
+\paragraph{AI disclosure.}
+The author used OpenAI ChatGPT and Codex, including Codex based on GPT-6,
+to explore proofs, find related work, write and run code, and draft and edit
+the manuscript. Checks on the AI-assisted work included an independent
+symbolic expansion, a comparison of two numerical methods and tests of the
+reconstruction on known mass profiles. Section~6 describes the use of these
+tools and the checks in detail. The author takes full responsibility for the
+manuscript.
+
+\paragraph{Conflict of interest.} The author has no conflicts to disclose.
+\paragraph{Ethics approval.} Ethics approval was not required. This theoretical study
+involved no human participants or animals.
+\paragraph{Author contributions.} Christopher R. Brown contributed to conceptualization,
+methodology, and writing (review and editing).
+
+\section*{Data Availability}
+The article and supplementary material contain the data and formulas supporting the
+findings. The accompanying programs generate the synthetic signals and reproduce the
+calculations. No observational data were used.
+
+\clearpage
+\appendix
+\makeatletter
+\renewcommand{\@seccntformat}[1]{\ifcsname prefix@#1\endcsname\csname prefix@#1\endcsname\fi\csname the#1\endcsname\quad}
+\newcommand{\prefix@section}{Appendix~}
+\makeatother
+
+\renewcommand{\theequation}{\thesection\arabic{equation}}
+\renewcommand{\theHequation}{\thesection.\arabic{equation}}
+\setcounter{equation}{0}
+\section{Rigidity from one Dirichlet mode}\label{appa}
+
+We allow the same labeled points to have different coordinates in two Dirichlet problems. All
+notation in this appendix is local.
+
+Let $I,J$ be open intervals and $V,W$ positive continuous functions on $I,J$, respectively. Fix an
+integer $n\ge 1$. For $a<b$ in $I$ let $\lambda_n^V(a,b)$ be the $n$th eigenvalue, in increasing order, of
+\begin{equation}
+  -u''+Vu=\lambda u,\qquad u(a)=u(b)=0. \label{eq:A1}
+\end{equation}
+Write $F_V(a,b)=(b-a)^2\lambda_n^V(a,b)$ and define $F_W$ likewise.
+
+\begin{theorem}\label{rigidity}
+Let $f:I\to J$ be an increasing homeomorphism. Suppose every point of $I$ has an
+open neighborhood on which $F_V(a,b)=F_W(f(a),f(b))$ for every pair $a<b$. Exactly one of the
+following alternatives holds.
+\begin{enumerate}
+\item There are $r>0$ and $t_0\in\mathbb R$ such that
+\begin{equation}
+  f(x)=rx+t_0,\qquad W(f(x))=r^{-2}V(x). \label{eq:A2}
+\end{equation}
+\item There are $A\notin I$, $B\notin J$ and $c,k>0$ such that
+\begin{equation}
+  f(x)=B-\frac{c}{x-A},\qquad V(x)=\frac{k}{(x-A)^2},\qquad
+  W(y)=\frac{k}{(y-B)^2}. \label{eq:A3}
+\end{equation}
+\end{enumerate}
+Conversely, either alternative gives equality for every pair in $I$ and every mode.
+\end{theorem}
+
+The converse follows by an affine change of variable on each interval. In \eqref{eq:A2} use $f$ itself. In
+\eqref{eq:A3} fix $a<b$ and put
+\begin{equation}
+  r=\frac{c}{(a-A)(b-A)}>0,\qquad T(x)=B-r(x-A). \label{eq:A4}
+\end{equation}
+Then $T(a)=f(b)$, $T(b)=f(a)$ and $W(T(x))=r^{-2}V(x)$. In both cases every eigenvalue is divided
+by $r^2$ and the squared length is multiplied by $r^2$. The reflection in the second case depends on the
+endpoints.
+
+The harder direction is to exclude every other change of coordinate. We begin with continuous
+potentials, so a high-order expansion would be premature. First, equality of the readings forces
+smoothness wherever $f''\ne 0$. In a common coordinate the fourth- and sixth-order coefficients then
+give a differential system. The eighth-order coefficient rules out every non-affine solution except
+\eqref{eq:A3}.
+
+\subsection{Regularity from varying the endpoints}
+
+Put $K=n^2\pi^2$. Comparison with the extrema of $V$ on $[x,x+h]$ by the min--max principle gives
+\begin{equation}
+  K+h^2\min V\le F_V(x,x+h)\le K+h^2\max V. \label{eq:A5}
+\end{equation}
+Thus $F_V(x,x+h)=K+h^2(V(x)+o(1))$. Applying the same estimate to $W$ and using positivity
+shows that the right difference quotient of $f$ tends to $\sqrt{V(x)/W(f(x))}$. The left quotient has the
+same limit. Consequently $f\in C^1$ and
+\begin{equation}
+  f'>0,\qquad V=f'^2(W\circ f). \label{eq:A6}
+\end{equation}
+
+We next show how varying one endpoint gives more regularity than the preceding limit alone.
+At a Dirichlet endpoint the solution vanishes, so its second spatial derivative also vanishes. This
+removes the term that would otherwise require differentiating the potential.
+
+Fix $a$ and let $u(t,\zeta)$ solve $u_{tt}=(V(t)-\zeta)u$ with $u(a,\zeta)=0$ and $u_t(a,\zeta)=1$. Write
+$\lambda(x)=\lambda_n^V(a,x)$, $h=x-a$ and $F(x)=h^2\lambda(x)$. At $(x,\lambda(x))$ we have $u=0$ and
+\begin{equation}
+  u_tu_\zeta=\int_a^x u(t,\lambda(x))^2\,dt>0, \label{eq:A7}
+\end{equation}
+by integrating $(u_tu_\zeta-uu_{t\zeta})_t=u^2$. In particular $u_\zeta\ne 0$. Implicit differentiation, using $u_{tt}=0$ at
+the root, gives
+\begin{equation}
+  \lambda'=-u_t/u_\zeta,\qquad u_\zeta\lambda''+2u_{t\zeta}\lambda'+u_{\zeta\zeta}(\lambda')^2=0. \label{eq:A8}
+\end{equation}
+If $V\in C^j$, $j\ge 0$ an integer, the equation and smooth dependence on $\zeta$ give $C^{j+2}$ regularity in $t$
+for $u$ and its parameter derivatives. The implicit function theorem gives $\lambda\in C^{j+2}$, and the second
+equation in \eqref{eq:A8} gives $\lambda''\in C^{j+1}$. Thus $\lambda\in C^{j+3}$. On differentiating that equation once more,
+the only terms not already in $C^{j+1}$ are $u_\zeta\lambda'''$ and $2u_{tt\zeta}\lambda'$. Since $u_{tt\zeta}=(V-\lambda)u_\zeta$ at the root, we
+obtain
+\begin{equation}
+  F'''=-2h^2\lambda' V+R,\qquad R\in C^{j+1}. \label{eq:A9}
+\end{equation}
+
+We also need the short-interval estimate
+\begin{equation}
+  F'(x)=2hV(x)+o(h) \label{eq:A10}
+\end{equation}
+with $a$ held fixed in the derivative. To prove it, set $v(t)=u(a+ht,\lambda(x))/h$ for $0\le t\le 1$. Then
+$v(0)=0$, $v'(0)=1$ and
+\begin{equation}
+  v''+Kv=\bigl[h^2V(a+ht)-F(x)+K\bigr]v. \label{eq:A11}
+\end{equation}
+The coefficient on the right is $o(h^2)$ uniformly by continuity and the comparison estimate. Variation
+of constants gives $v(t)=\sin(n\pi t)/(n\pi)+o(h^2)$ in $C^1$. By \eqref{eq:A8} and the integral identity above,
+\begin{equation}
+  F'(x)=\frac{1}{h}\left(2F(x)-\frac{v'(1)^2}{\int_0^1 v(t)^2\,dt}\right). \label{eq:A12}
+\end{equation}
+The quotient is $2K+o(h^2)$, proving \eqref{eq:A10} locally uniformly as the endpoints coalesce.
+
+Choose $a$ just to the left of $x$ in a neighborhood of agreement. Write $G(y)=F_W(f(a),y)$,
+$\mu(y)=\lambda_n^W(f(a),y)$ and $H=f(x)-f(a)$. We have $F=G\circ f$ near $x$, and $G'(f(x))>0$ by \eqref{eq:A10}.
+Local inversion gives $f\in C^3$ throughout $I$.
+
+On any component of $\{f''\ne 0\}$ suppose inductively that $V$ and $W$ are $C^j$ there and on its image,
+respectively. Taking $a$ in the same component, the inversion now gives $f\in C^{j+3}$. Differentiating
+$F=G\circ f$ three times and using \eqref{eq:A6} and \eqref{eq:A9} gives
+\begin{equation}
+  2\bigl[f'H^2\mu'(f)-h^2\lambda'\bigr]V-G'(f)f'''\in C^{j+1}. \label{eq:A13}
+\end{equation}
+Substitution of $h^2\lambda'=F'-2F/h$ and $H^2\mu'(f)=G'(f)-2F/H$ yields
+\begin{equation}
+  4F\left(\frac1h-\frac{f'}{H}\right)V-G'(f)f'''\in C^{j+1}. \label{eq:A14}
+\end{equation}
+At a fixed $x$, the two coefficients of $V$ and $f'''$ tend to $-2Kf''(x)/f'(x)$ and $0$ as $a\uparrow x$, since
+$H=hf'(x)-h^2f''(x)/2+o(h^2)$. The first limit is nonzero. The second coefficient itself is nonzero
+for every sufficiently close $a$. Fix one such $a$ and choose another still closer to $x$. The two rows are
+then linearly independent at $x$ and remain so nearby. Their entries are $C^{j+1}$, so solving the two
+relations \eqref{eq:A14} gives $V\in C^{j+1}$ locally. Equation \eqref{eq:A6} gives the same gain for $W$. Induction from
+$j=0$ proves smoothness on these components.
+
+We will use the local content of this argument again in Appendix~\ref{appb}. Given \eqref{eq:A6}, it suffices at a
+point with $f''\ne 0$ to have the identity $F=G\circ f$ as a function of the right endpoint near that
+point for a sequence of fixed left endpoints tending to it. Only two such endpoints are needed after
+the rows have been found. The regularity of $V,W$ used in \eqref{eq:A9} is local to the moving endpoints.
+On the rest of the interval continuity suffices for smooth dependence of the initial-value solution
+on $\zeta$.
+
+\subsection{The common coordinate and the short-interval coefficients}
+
+Work on one such component. By \eqref{eq:A6} we may write
+\begin{equation}
+  s=\int_{x_0}^x\sqrt{V(t)}\,dt=\int_{f(x_0)}^{f(x)}\sqrt{W(t)}\,dt,\qquad
+  x=X(s),\quad f(x)=Y(s). \label{eq:A15}
+\end{equation}
+Then $V(X)=1/X'^2$ and $W(Y)=1/Y'^2$, where primes on functions of $s$ denote $s$ derivatives. Put
+\begin{equation}
+  p=X''/X',\qquad q=Y''/Y',\qquad m=(p+q)/2,\qquad d=(p-q)/2. \label{eq:A16}
+\end{equation}
+For a cavity, $s=\sqrt{\ell(\ell+1)}\,y$ up to translation. Thus $p$ and $q$ are the derivatives of $\log\rho_1$ and
+$\log\rho_2$ with respect to $s$. If $d=0$ throughout an interval, the radii are proportional there. If $m=0$,
+their product is constant. Our goal on the present component is to prove $m=0$. The chain rule
+gives
+\begin{equation}
+  d=-\frac{f''(X)}{2f'(X)\sqrt{V(X)}}\ne 0. \label{eq:A17}
+\end{equation}
+
+From now on $h$ denotes width in $s$. The symbols $P_j$ below denote scaled derivatives of the
+potential within this appendix only. Put $X_\pm=X(s\pm h/2)$, $L=X_+-X_-$, $M=(X_++X_-)/2$.
+Under $x=M+Lt$ the reading is the $n$th Dirichlet eigenvalue on $[-1/2,1/2]$ with potential
+$U(h,t)=L^2V(M+Lt)$. Define
+\begin{align}
+  P_j&=(X')^{j+2}V^{(j)}(X),\qquad P_0=1,\qquad P_{j+1}=P_j'-(j+2)pP_j, \label{eq:A18}\\
+  E&=\frac{L}{hX'}=1+\frac{p'+p^2}{24}h^2+O(h^4),\qquad
+  D=\frac{M-X}{X'}=\frac{p}{8}h^2+O(h^4). \notag
+\end{align}
+Taylor expansion gives, uniformly in $t$,
+\begin{equation}
+  U(h,t)=h^2 E^2\sum_{j=0}^6\frac{P_j}{j!}(D+hEt)^j+O(h^9)
+        =h^2+\sum_{i=3}^8 h^iU_i(t)+O(h^9). \label{eq:A19}
+\end{equation}
+
+Write $\langle v\rangle=\int_{-1/2}^{1/2}[1-\cos(2n\pi(t+1/2))]v(t)\,dt$, the average with the squared normalized free
+eigenfunction. For a small continuous potential $v$ the $n$th eigenvalue has the expansion
+\begin{equation}
+  \Lambda(v)=K+\langle v\rangle+\mathcal B(v,v)+O(\|v\|_\infty^3) \label{eq:A20}
+\end{equation}
+for a continuous symmetric bilinear form $\mathcal B$. Indeed, iteration of the initial-value integral equation
+gives analytic dependence on $v$ and the spectral parameter. The Dirichlet root is simple by the
+integral identity used in \eqref{eq:A8}. The implicit function theorem gives the expansion, and projection
+of the differentiated eigenvalue equation onto the free eigenfunction gives the linear term. Apply
+this to $v=U-h^2$, since the constant $h^2$ merely shifts the eigenvalue. The cubic remainder is now
+$O(h^9)$. Reversing $h$ reflects $t$, so only even orders occur.
+
+Using $P_1=-2p$, $P_2=-2p'+6p^2$ and $\langle t^2\rangle=1/12-1/(2K)$, we find
+\begin{equation}
+  \langle U_4\rangle=\frac{p'+p^2}{12}-\frac{p^2}{4}+(-p'+3p^2)\langle t^2\rangle
+  =\frac{p'-\beta p^2/2}{2K},\qquad \beta=6-\frac K3. \label{eq:A21}
+\end{equation}
+Equality with the expression for $q$ gives
+\begin{equation}
+  d'=\beta md. \label{eq:A22}
+\end{equation}
+The coefficients of orders six and eight are, respectively,
+\begin{align}
+  &\langle U_6\rangle+\mathcal B(U_3,U_3), \label{eq:A23}\\
+  &\langle U_8\rangle+2\mathcal B(U_3,U_5)+\mathcal B(U_4,U_4). \label{eq:A24}
+\end{align}
+
+To separate the terms that will decide the argument, we count the factors and derivatives in
+each product. Assign weight $i+1$ to $p^{(i)}$ and likewise to derivatives of $q,m,d$, adding weights in
+products. Differentiation raises weight by one. By \eqref{eq:A18}, $P_j$ has weight $j$. The same induction
+gives weight $i$ to $X^{(i+1)}/X'$, since the next quotient is the derivative of the preceding one plus $p$
+times that quotient. Thus the coefficients of $h^i$ in $E,D$ have weights $i,i-1$ whenever present. By
+\eqref{eq:A19}, $U_i$ has weight $i-2$. In \eqref{eq:A23} the two weights are therefore $4,2$ and in \eqref{eq:A24} they are $6,4,4$.
+Only the linear averages contribute at the highest weight.
+
+\subsection{The sixth-order equation}
+
+The next step requires several coefficients to be nonzero for every integer $n\ge 1$. They are
+rational functions of $K=n^2\pi^2$ with rational coefficients after we isolate the highest weights.
+Since $K$ is transcendental, it suffices to show that the corresponding rational functions are
+not identically zero. We use a formal variable $z$ for this test. The mode stays fixed.
+
+Put $M_{2j}=\langle t^{2j}\rangle$ and let $C_{2j}$ be the integral of $t^{2j}\cos(2n\pi(t+1/2))$
+on the unit interval centered at zero. Twice integrating by parts gives $C_0=0$ and, for $j\ge 1$,
+\begin{equation}
+  C_{2j}=\frac{2j}{4K}\bigl[2^{2-2j}-(2j-1)C_{2j-2}\bigr], \qquad M_{2j}=\frac{1}{2^{2j}(2j+1)}-C_{2j}. \label{eq:A25}
+\end{equation}
+Odd moments vanish. Replacing $K$ in the recurrence by $z$ gives
+\begin{equation}
+  \frac{(-4z)^j}{(2j)!}M_{2j}(z)=1+O(z)\quad(z\to 0). \label{eq:A26}
+\end{equation}
+For $j=2,3$ let $L_j(p,z)$ be $(-4z)^j\langle U_{2j+2}\rangle$ with this moment substitution.
+The coefficient of the highest power $t^{2j}$ in $U_{2j+2}$ is $P_{2j}/(2j)!$. All lower moments
+have smaller poles, so $L_j$ has polynomial coefficients in $z$ over $\mathbb Q$ and
+\begin{equation}
+  L_j(p,0)=P_{2j}(p). \label{eq:A27}
+\end{equation}
+Evaluating at $z=0$ therefore selects a single term. A nonzero result rules out a zero at $K$.
+
+Subtract the two expressions \eqref{eq:A23} for $p=m+d$ and $q=m-d$, multiply by $(-4K)^2$, and eliminate
+derivatives of $d$ using \eqref{eq:A22}. This substitution preserves weight. Interchanging the two problems
+changes $d$ to $-d$, so the difference is odd in $d$. After division by $2d$ the only possible
+monomials of weights three and one, even in $d$, are
+\begin{equation}
+  m'',\qquad mm',\qquad m^3,\qquad md^2,\qquad m. \label{eq:A28}
+\end{equation}
+For the weight-three terms use $L_2$ with $\beta(z)=6-z/3$. At $z=0$, $d'=6md$ and the two values
+of $P_2$ coincide with $T=-2m'+6m^2+6d^2$. The recurrence gives $P_4(p)=T''-9pT'-4p'T+20p^2T$.
+By \eqref{eq:A27} the weight-three part at zero is
+\begin{equation}
+  \frac{P_4(p)-P_4(q)}{2d}=-9T'+16mT =18m''-140mm'+96m^3-552md^2. \label{eq:A29}
+\end{equation}
+In particular the coefficient of $m''$ is nonzero at $K$. For reference, collecting the $m''$
+terms in \eqref{eq:A19} using the moments above gives the coefficient
+\begin{equation}
+  C_*(z)=-\frac{2}{45}(z^2+30z-405). \label{eq:A30}
+\end{equation}
+The supplementary material gives this calculation and the full coefficients of the resulting
+equation
+\begin{equation}
+  m''=m(am'+bm^2+cd^2+e). \label{eq:A31}
+\end{equation}
+Here $a,b,c$ now denote rational functions of $z$ evaluated at $K$, with $a(0)=70/9$, $b(0)=-16/3$,
+$c(0)=92/3$. The constant $e$ comes from the bilinear term. It depends only on the fixed mode,
+independently of the center. Its value is not needed for the contradiction.
+
+Suppose $m$ is nonzero somewhere and restrict to an open interval where it never vanishes. Set
+$d\tau /ds=m$ and $(S,R,Z)=(m^2,d^2,m')$. With dots for $\tau$ derivatives, \eqref{eq:A22} and \eqref{eq:A31}
+yield
+\begin{equation}
+  \dot S=2Z,\qquad \dot R=2\beta R,\qquad \dot Z=bS+cR+aZ+e. \label{eq:A32}
+\end{equation}
+Adjoining a constant coordinate $1$ gives a linear system with rates $0,2\beta,\lambda_1,\lambda_2$,
+where $\lambda_1,\lambda_2$ are the roots of $H(t)=t^2-at-2b$. They are distinct, and the only
+pair summing to $4\beta$ is $2\beta,2\beta$. Indeed, at $z=0$ the rates are $0,12,6,16/9$.
+Consequently the rational function
+\begin{equation}
+  \beta b(a^2+8b)H(2\beta)H(4\beta)(4\beta -a) \label{eq:A33}
+\end{equation}
+is nonzero at zero and hence at $K$. The first four factors enforce distinctness. The last two
+exclude a root $4\beta$ and a sum of the two roots equal to $4\beta$.
+
+The solution is therefore a sum of exponentials over $\mathbb C$. Since $R=d^2>0$, the term
+with rate $2\beta$ must occur. By \eqref{eq:A32} its first three coordinates are a nonzero scalar multiple
+of $\exp(2\beta \tau)v$, where
+\begin{equation}
+  v=(u,1,\beta u),\qquad u=\frac{c}{2\beta^2-a\beta -b}, \qquad u(0)=1. \label{eq:A34}
+\end{equation}
+
+\subsection{The eighth-order obstruction}
+
+The sixth-order equation allows a term proportional to $\exp(2\beta \tau)$. Its square is the
+only source of $\exp(4\beta \tau)$ at eighth order. We will show that its coefficient cannot
+vanish, contradicting agreement of the two readings.
+
+Subtract the two expressions \eqref{eq:A24} and multiply by $(-4K)^3$. Use \eqref{eq:A22} and \eqref{eq:A31} to eliminate
+higher derivatives. On polynomials in $m,d,Z$ differentiation now acts as
+\begin{equation}
+  Z\partial_m+\beta md\,\partial_d+ m(aZ+bm^2+cd^2+e)\partial_Z. \label{eq:A35}
+\end{equation}
+Each term raises weight by one except $me\partial_Z$, which lowers it by one. The resulting
+difference has even weights at most six and is odd in $d$. Since $Z$ has weight two, every monomial
+is also odd in $m$. Division by $2md$ thus gives
+\begin{equation}
+  Q(S,R,Z)=0 \label{eq:A36}
+\end{equation}
+for a polynomial of degree at most two. Its homogeneous quadratic part $Q_2$ comes solely from
+weight six before division. It is obtained by applying the same substitution with $e=0$ to $L_3(p,z)-L_3(q,z)$
+and dividing by $2md$. Its coefficients are rational functions of $z$ over $\mathbb Q$.
+
+In $Q(S,R,Z)$ only the square of the term with rate $2\beta$ can produce rate $4\beta$. Distinct
+exponentials are linearly independent on an open interval, by differentiation and the Vandermonde
+determinant. It follows that
+\begin{equation}
+  Q_2(v)=0\quad \text{at }z=K. \label{eq:A37}
+\end{equation}
+
+We show that the rational function $Q_2(v)$ has nonzero derivative at zero. Near $z=0$ let $\alpha =\sqrt{u(z)}$
+with $\alpha(0)=1$. To evaluate the highest-weight terms only, use the trial functions
+\begin{equation}
+  m(s)=\frac{\alpha}{1-\beta \alpha s},\qquad d(s)=\frac{1}{1-\beta \alpha s},\qquad p_\pm =m\pm d. \label{eq:A38}
+\end{equation}
+They satisfy $d'=\beta md$, $m'=\beta m^2$ and \eqref{eq:A31} with $e=0$, since $(2\beta^2-a\beta -b)\alpha^2=c$.
+At $s=0$ they give $(S,R,Z)=v$. Accordingly the difference of the two $L_2$ values is zero,
+and the difference of the $L_3$ values is $2\alpha Q_2(v)$.
+
+Write $P_j^\pm =P_j(p_\pm)|_{s=0}$. Recurrence \eqref{eq:A18} gives
+\begin{equation}
+  P_j^\pm =\prod_{i=0}^{j-1}\bigl[i\beta \alpha -(i+2)(\alpha \pm 1)\bigr], \label{eq:A39}
+\end{equation}
+since each step adds one power of $(1-\beta \alpha s)^{-1}$. At $z=0$ the first six factors
+are $(-4,0,4,8,12,16)$ for $p_+$ and $(0,6,12,18,24,30)$ for $p_-$. In particular $P_i^\pm =O(z)$
+for $i\ge 2$. These trials give the stronger identity
+\begin{equation}
+  L_j(p_\pm,z)\bigr|_{s=0}=P_{2j}^\pm +O(z^2),\qquad j=2,3. \label{eq:A40}
+\end{equation}
+Indeed, by \eqref{eq:A26} the highest moment contributes $(1+O(z))P_{2j}^\pm$. Each lower positive even
+moment after scaling is $O(z)$ and its coefficient in \eqref{eq:A19} contains $P_i^\pm$ with $i\ge 2$.
+The zeroth moment carries a factor $z^j$.
+
+Let $\delta_\pm =(dP_2^\pm /dz)(0)$. The product gives $P_2^+-P_2^-=(24-4\beta)\alpha =4z\alpha /3$.
+The vanishing difference of the two $L_2$ values and \eqref{eq:A40} now give
+\begin{equation}
+  \delta_+-\delta_-=\frac 43,\qquad 32\delta_+=216\delta_-. \label{eq:A41}
+\end{equation}
+Thus $\delta_+=36/23$ and $\delta_-=16/69$. Using the last two factors in each product, we obtain
+\begin{equation}
+  \left.\frac{d}{dz}\bigl[2\alpha Q_2(v)\bigr]\right |_{z=0} =(12\cdot 16-24\cdot 30)\,32\delta_+\ne 0. \label{eq:A42}
+\end{equation}
+At zero, \eqref{eq:A40} gives $2\alpha Q_2(v)=0$ and $\alpha(0)=1$. Thus the derivative of $Q_2(v)$ there
+is $-304128/23$, so this rational function cannot vanish at $K$. This contradicts \eqref{eq:A37}, proving
+$m=0$ throughout the component.
+
+\subsection{Global alternatives}
+
+By \eqref{eq:A22}, $d=\gamma$ is a nonzero constant on the component. Integrating $X''/X'=\gamma$ and
+$Y''/Y'=-\gamma$ gives
+\begin{equation}
+  X=A+\frac{a_0}{\gamma}\exp(\gamma s),\qquad Y=B-\frac{b_0}{\gamma}\exp(-\gamma s),\qquad a_0,b_0>0. \label{eq:A43}
+\end{equation}
+Thus $(X-A)(Y-B)=-a_0b_0/\gamma^2$. Moreover $X'=\gamma(X-A)$ and $Y'=-\gamma(Y-B)$, so \eqref{eq:A15}
+gives \eqref{eq:A3} with $c=a_0b_0/\gamma^2$ and $k=1/\gamma^2$.
+
+The right side of \eqref{eq:A17}, viewed as a function of $x=X(s)$, is continuous throughout $I$. At
+any interior endpoint of the component it would vanish, which is impossible since it equals
+$\gamma \ne 0$ throughout that component. A nonempty component must therefore be all of $I$.
+Otherwise $f''=0$ everywhere, and \eqref{eq:A6} gives \eqref{eq:A2}. The alternatives are disjoint since the reciprocal
+map has nonzero second derivative. This completes the proof of Theorem~\ref{rigidity}.
+
+\setcounter{equation}{0}
+\section{Two additional measurements after fourth order}\label{appb}
+
+Fix one dipole mode. Suppose the leading limit and the fourth-order coefficient are available as
+functions of position, but the higher coefficients are not. Equation~(17) leaves one free initial value.
+Fix the additive constant in $g$ by setting $g(v)=0$ at the chosen center $v$ in the $y$ coordinate. A
+first shell leaves at most four admissible slopes. Theorem~\ref{one} gives a distinguishing shell for each
+inequivalent pair, but the shell could depend on the pair. We must find one shell that separates all
+such pairs at once.
+
+\begin{proposition}[Optimal number of additional shell measurements]\label{adaptive}
+Let $g\in C^2$ and suppose $B,E_n$ are known exactly. The available pairs of wall radii include all
+pairs in a neighborhood of each point, as in Theorem~\ref{one}. The goal is to determine the normalized
+profile up to the ambiguity (7). At any fixed interior center, one exact $P_n$ at a sufficiently small
+positive width leaves at most four normalized profiles. One more $P_n$, with both walls chosen in
+light of the first result, suffices for the stated goal. In the worst case no choice of a single shell
+from $B,E_n$ alone suffices, even for analytic profiles.
+\end{proposition}
+
+\subsection{The first shell leaves at most four profiles}
+
+Use $s=\sqrt{2}(y-v)$ with the chosen center at zero, $X(s)=x$, $K=n^2\pi^2$, and $\kappa=3-K/6$.
+In this appendix primes on $X,p$ refer to $s$. From (17),
+\begin{equation}
+ p=X''/X',\qquad p'=\kappa p^2+f(s),\qquad f(s)=K E_n(v+s/\sqrt{2}).
+ \label{eq:B1}
+\end{equation}
+Indeed $X'=\rho/\sqrt{2}$ and $p=-g'(y)/\sqrt{2}$. The admissible initial values $\theta=p(0)$ are
+bounded. To see this, write $U(s)=\exp(-\kappa\int_0^s p(t)\,dt)$. It solves $U''=-\kappa fU$
+with $U(0)=1$, $U'(0)=-\kappa\theta$. Write $U=U_0-\kappa\theta U_1$, where the initial data
+in $s$ for $U_0,U_1$ are $(1,0)$ and $(0,1)$. Since $U_1(s)=s+o(s)$, its values at two fixed points
+just left and right of zero have opposite signs. Positivity of $U$ at both points bounds $\theta$
+from both sides.
+
+Write $h$ for width in $s$, set $\alpha=h\theta$ and $t=s/h$ on $[-1/2,1/2]$. Define $P(t)=h p(ht)$
+and $R(t)=X'(ht)/X'(0)$. Then
+\begin{equation}
+ P_t=\kappa P^2+h^2f(ht),\qquad R_t=PR,\qquad P(0)=\alpha,\quad R(0)=1.
+ \label{eq:B2}
+\end{equation}
+We regard $\alpha,h$ as independent near zero. This lets us differentiate with respect to the initial
+value without differentiating the merely continuous function $f$. The solution and its first four
+$\alpha$ derivatives depend continuously on $(\alpha,h)$ in the uniform norm. This follows by
+successive differentiation of the integral equations in $\alpha$ on a common interval of existence.
+At $h=0$ we have $R(t)=(1-\kappa\alpha t)^{-1/\kappa}$.
+
+Put $W=\int_{-1/2}^{1/2}R(t)\,dt$. On changing variables in (4), $P_n^2$ is the $n$th Dirichlet
+eigenvalue $F$ of
+\begin{equation}
+ -\frac{d}{dt}\left(\frac{1}{R}\frac{dY}{dt}\right)
+ +\frac{\lambda}{R}Y=F\frac{R}{W^2}Y,\qquad \lambda=h^2.
+ \label{eq:B3}
+\end{equation}
+Here $V(X)=1/(X')^2$ and $L=hX'(0)W$. Temporarily vary $\lambda$ independently. For $\lambda=0$
+the coordinate $\xi=W^{-1}\int_{-1/2}^t R$ gives the free eigenvalue $F=K$ for every $R$. With
+zero initial value and unit initial flux the endpoint value at $\lambda=0$ is $W\sin(\sqrt{F})/\sqrt{F}$,
+whose $F$ derivative at $K$ is $W(-1)^n/(2K)\ne 0$. The first-order system for $(Y,Y_t/R)$ has
+coefficients analytic in $(F,\lambda,R)$ near $(K,0,1)$ for $R$ in the space of continuous functions
+with the uniform norm. Iterating its integral equation and using simplicity of the Dirichlet root
+gives analytic dependence of $F$ on $(\lambda,R)$. Hence $F-K$ has an analytic factorization by
+$\lambda$. Setting $\lambda=h^2$ now gives
+\begin{equation}
+ F=K+h^2D(\alpha,h),
+ \label{eq:B4}
+\end{equation}
+where $\partial_\alpha^4D$ is continuous near $(0,0)$. Using the first variation of \eqref{eq:B3} at
+$\lambda=0$ gives
+\begin{equation}
+ D(\alpha,0)=W\int_{-1/2}^{1/2}\frac{1-\cos(2n\pi\xi(t))}{R(t)}\,dt
+ \label{eq:B5}
+\end{equation}
+with the explicit $h=0$ profile above.
+
+To calculate the dependence on the initial slope, put $S(t)=\int_0^t R$, $C=(S(1/2)+S(-1/2))/2$
+and $z=\xi-1/2$. Then $S=C+Wz$ and
+\begin{equation}
+ S(t)=\frac{1-(1-\kappa\alpha t)^{1-1/\kappa}}{(\kappa-1)\alpha},\qquad
+ D(\alpha,0)=W^2\left\langle[1-(\kappa-1)\alpha(C+Wz)]^{2/(\kappa-1)}\right\rangle.
+ \label{eq:B6}
+\end{equation}
+The brackets denote the free average of Appendix~\ref{appa}. The value at $\alpha=0$ is by continuity.
+Neither $\kappa=0$ nor $\kappa=1$ occurs. To expand, use $a_j=\prod_{i=0}^{j-1}(1+i\kappa)/j!$,
+so $R(t)=\sum_{j\ge 0}a_j(\alpha t)^j$. Then
+\begin{equation}
+ W=1+a_2\alpha^2/12+a_4\alpha^4/80+O(\alpha^6),\qquad
+ C=\alpha/8+a_3\alpha^3/64+O(\alpha^5).
+ \label{eq:B7}
+\end{equation}
+Inserting these series, the binomial coefficients $\prod_{i=0}^{j-1}(i(\kappa-1)-2)/j!$ for the
+powers of $\alpha(C+Wz)$, and the moments $\langle z^2\rangle=1/12-1/(2K)$,
+$\langle z^4\rangle=1/80-1/(4K)+3/(2K^2)$ gives
+\begin{equation}
+ D(\alpha,0)=1-\frac{(K-6)(4K^2-75K+360)}{12960K}\alpha^4+O(\alpha^6).
+ \label{eq:B8}
+\end{equation}
+Odd terms vanish by reflection. The fourth-order coefficient is strictly negative since
+$K\geq\pi^2$ and the quadratic has negative discriminant.
+
+Consequently $\partial_\alpha^4D$ is strictly negative near $(0,0)$. Since $\theta$ is bounded, for
+every sufficiently small positive $h$ the fourth derivative of $F$ with respect to $\theta$ is
+$h^6\partial_\alpha^4D(h\theta,h)<0$ on an interval containing all candidates. Five distinct matches
+to a given value of $F$ would force a zero of that derivative by repeated applications of Rolle's theorem.
+
+Section~S5 of the supplementary material gives an example attaining the four-candidate bound.
+Each surviving $\theta$ determines one normalized profile by \eqref{eq:B1}. A value that fails to extend over
+the observed interval is discarded.
+
+\subsection{A shell that separates all remaining possibilities}
+
+Keep one representative from each class giving identical products as in Theorem~\ref{one}. If only one class
+remains, there is nothing to prove. Write $X_i(s)$ for the optical coordinate of each representative
+and $p_i=X_i''/X_i'$. Two distinct $p_i$ never meet, by uniqueness for \eqref{eq:B1}. We first find an
+interval where no two candidates can agree in all local experiments.
+
+For each unordered pair $i,j$ consider the closed set
+\begin{equation}
+ S_{ij}=\{s:p_i(s)=-p_j(s),\quad f(s)=-\kappa p_i(s)^2\}.
+ \label{eq:B9}
+\end{equation}
+These sets are pairwise disjoint. At a fixed $s$ only two distinct values can have square $-f(s)/\kappa$,
+and all the $p_i(s)$ are distinct. If these finitely many closed sets covered the connected interval,
+one of them would be the entire interval. Then \eqref{eq:B1} would make those two slopes constant and
+opposite, contrary to the choice of representatives. Choose an open subinterval $J$ disjoint from
+their union and small enough that every shell with both endpoints in $J$ is available.
+
+\paragraph{Separation on a smooth subinterval.}
+Suppose all $p_i$ are smooth on some nonempty open subinterval $J_0\subset J$. For each pair,
+the centers in $J_0$ where the sixth- and eighth-order coefficients both coincide form a relatively
+closed set. It has empty interior. Otherwise Proposition~\ref{prop4} on a smaller interval would give either
+identical slopes there or constant opposite slopes there. The first is impossible by uniqueness,
+and the second contradicts \eqref{eq:B9}. The fourth-order coefficients already agree by hypothesis.
+
+A finite union of these closed sets cannot fill $J_0$. Choose a center outside their union. For each
+pair the leading nonzero difference is of order six or eight. It stays nonzero for every sufficiently
+small positive width. Finitely many pairs permit a common choice of width. The resulting shell
+distinguishes all representatives.
+
+\paragraph{Why $C^2$ suffices.}
+Suppose for contradiction that no shell in $J$ separates all representatives. We will deduce the
+existence of a smooth subinterval as above. Denote the squared product on the shell with $s$
+endpoints $a<b$ by $F_i(a,b)$ for candidate $i$. These functions are continuous off the diagonal
+by rescaling to a unit interval and applying the min--max principle.
+
+Fix $a$ in a countable dense subset of $J$. On $J_a=\{b\in J:b>a\}$, the finitely many closed sets
+\begin{equation}
+ C_{ij}(a)=\{b\in J_a:F_i(a,b)=F_j(a,b)\}
+ \label{eq:B10}
+\end{equation}
+cover $J_a$ by assumption. Their relative interiors have dense union in $J_a$, since the boundary of
+each closed set is nowhere dense. The union of those interiors and $\{b\in J:b<a\}$ is open and dense
+in $J$. By the Baire category theorem there is a point $b_0$ common to these open dense sets for all
+the chosen anchors $a$. Take a sequence of such anchors increasing to $b_0$. Passing to a subsequence
+fixes one pair $i,j$ whose readings agree as functions of $b$ near $b_0$ for each anchor in that
+subsequence. The neighborhoods may depend on the anchor.
+
+We can now use the regularity argument of Appendix~\ref{appa} for this pair. In the optical coordinate
+of candidate $i$ let $\varphi=X_j\circ X_i^{-1}$ and $V_i(X_i)=1/(X_i')^2$. The change of
+coordinates is $C^3$, and
+\begin{equation}
+ V_i=(\varphi')^2(V_j\circ\varphi),\qquad
+ \frac{\varphi''(X_i)}{\varphi'(X_i)}=\frac{p_j-p_i}{X_i'}\ne 0.
+ \label{eq:B11}
+\end{equation}
+Thus the transformation law \eqref{eq:A6} is available independently of the coincidences. At $x_0=X_i(b_0)$
+the anchors $X_i(a)$ approach from the left. The coefficient limits in \eqref{eq:A14} give two independent
+rows for two of them. Fix those two anchors and take a common neighborhood of $x_0$ on which
+both identities hold, the endpoint derivatives used for inversion are nonzero, and the determinant
+stays nonzero.
+
+The local regularity argument following \eqref{eq:A14} now gives smoothness of $V_i$ there. To make
+the locality explicit, differentiability of a potential near the moving endpoint is enough for \eqref{eq:A9}.
+Between a fixed anchor and that neighborhood, continuity already gives smooth dependence of the
+solution on its spectral parameter. On the neighborhood the differential equation supplies all the
+spatial derivatives used in the induction. Thus the same two rows can be used at every step.
+
+Since $X_i'=1/\sqrt{V_i(X_i)}$, the function $X_i$ is smooth on the corresponding $s$ interval.
+So are $p_i$, $f=p_i'-\kappa p_i^2$ and all other $p_j$ by \eqref{eq:B1}. We have obtained the smooth
+subinterval on which separation was proved above, a contradiction.
+
+The second shell can therefore be chosen using only the predicted values for the surviving
+candidates. Strict separation persists under small changes of the endpoints. In particular, one
+may search a countable dense family of pairs in $J$ for a pair giving distinct predictions. This is an
+existence statement with exact data. It gives no uniform lower bound on the differences between
+the predicted products.
+
+\subsection{Why one additional reading can fail}
+
+On a bounded $y$ interval take $B=3$ and $E_n=0$. Whatever shell is selected from these data, let $v$
+be its midpoint in $y$. Choose $c>0$ so small that $|c(y-v)|<1$ on the whole interval and set
+\begin{equation}
+ g_\pm(y)=\kappa^{-1}\log\big(1\pm c(y-v)\big).
+ \label{eq:B12}
+\end{equation}
+Both profiles have the prescribed coefficient by (17). Reflection about $v$ exchanges their optical
+radii on the selected shell, so their products agree there. Adding constants to impose a common
+normalization does not affect this equality. Their slopes are different and nonconstant, so neither
+alternative of Theorem~\ref{one} holds. The pair can depend on the first choice of shell. Thus every rule
+using only $B,E_n$ to choose one shell fails for some compatible pair. This completes the proof of
+Proposition~\ref{adaptive}.
+
+\clearpage
+\begin{thebibliography}{99}
+\setlength{\itemsep}{10pt plus 2pt minus 1pt}
+\interlinepenalty=10000
+\bibitem{ref1} D. Rätzel, F. Schneiter, D. Braun, T. Bravo, R. Howl, M. P. E. Lock, and I. Fuentes,
+\emph{Frequency spectrum of an optical resonator in a curved spacetime},
+\href{https://doi.org/10.1088/1367-2630/aac0ac}{New J. Phys. \textbf{20}, 053046 (2018)}.
+\bibitem{ref2} Y. Kurylev, M. Lassas, and E. Somersalo,
+\emph{Maxwell's equations with a polarization independent wave velocity: Direct and inverse problems},
+\href{https://doi.org/10.1016/j.matpur.2006.01.008}{J. Math. Pures Appl. \textbf{86}, 237--270 (2006)}.
+\bibitem{ref3} S. H. Völkel and K. D. Kokkotas,
+\emph{Ultra compact stars: Reconstructing the perturbation potential},
+\href{https://doi.org/10.1088/1361-6382/aa82de}{Class. Quantum Grav. \textbf{34}, 175015 (2017)}.
+\bibitem{ref4} H. Isozaki and E. L. Korotyaev,
+\emph{Inverse spectral theory and the Minkowski problem for the surface of revolution},
+\href{https://doi.org/10.4310/DPDE.2017.v14.n4.a1}{Dyn. Partial Differ. Equ. \textbf{14}, 321--341 (2017)}.
+\bibitem{ref5} M. V. de Hoop, J. Ilmavirta, and V. Katsnelson,
+\emph{Spectral rigidity for spherically symmetric manifolds with boundary},
+\href{https://doi.org/10.1016/j.matpur.2021.12.009}{J. Math. Pures Appl. \textbf{160}, 54--98 (2022)}.
+\bibitem{ref6} D. Borisov and P. Freitas,
+\emph{The spectrum of geodesic balls on spherically symmetric manifolds},
+\href{https://doi.org/10.4310/CAG.2017.v25.n3.a1}{Commun. Anal. Geom. \textbf{25}, 507--544 (2017)}.
+\bibitem{ref7} M. Lassaut, S. Y. Larsen, S. A. Sofianos, and J. C. Wallet,
+\emph{Construction of potentials using mixed scattering data},
+\href{https://doi.org/10.1088/0266-5611/24/5/055014}{Inverse Probl. \textbf{24}, 055014 (2008)}.
+\bibitem{ref8} J. R. McLaughlin,
+\emph{Inverse spectral theory using nodal points as data---A uniqueness result},
+\href{https://doi.org/10.1016/0022-0396(88)90111-8}{J. Differential Equations \textbf{73}, 354--362 (1988)}.
+\bibitem{ref9} M. Zhao, J. Qi, and X. Chen,
+\emph{A new approach to inverse Sturm--Liouville problems based on point interaction},
+\href{https://doi.org/10.1063/5.0230925}{J. Math. Phys. \textbf{66}, 033502 (2025)}.
+\bibitem{ref10} Q. Kong and A. Zettl,
+\emph{Dependence of eigenvalues of Sturm--Liouville problems on the boundary},
+\href{https://doi.org/10.1006/jdeq.1996.0056}{J. Differential Equations \textbf{126}, 389--407 (1996)}.
+\bibitem{ref11} J. Eckhardt, F. Gesztesy, R. Nichols, and G. Teschl,
+\emph{Inverse spectral theory for Sturm--Liouville operators with distributional potentials},
+\href{https://doi.org/10.1112/jlms/jdt041}{J. Lond. Math. Soc. \textbf{88}, 801--828 (2013)}.
+\bibitem{bogdanov} I. V. Bogdanov and Yu. N. Demkov,
+\emph{Determination of the internal structure of relativistic astrophysical objects in the wave approximation},
+\href{https://jetp.ras.ru/cgi-bin/dn/e_066_01_0001.pdf}{Sov. Phys. JETP \textbf{66}, 1--8 (1987)}.
+\bibitem{ref12} A. Arbey, J. Auffinger, M. Geiller, E. R. Livine, and F. Sartini,
+\emph{Hawking radiation by spherically-symmetric static black holes for all spins: Teukolsky equations and potentials},
+\href{https://doi.org/10.1103/PhysRevD.103.104010}{Phys. Rev. D \textbf{103}, 104010 (2021)}.
+\bibitem{ref13} S. A. Hayward,
+\emph{Gravitational energy in spherical symmetry},
+\href{https://doi.org/10.1103/PhysRevD.53.1938}{Phys. Rev. D \textbf{53}, 1938--1949 (1996)}.
+\bibitem{ref14} T. Faber and M. Visser,
+\emph{Combining rotation curves and gravitational lensing: How to measure the equation of state of dark matter in the galactic halo},
+\href{https://doi.org/10.1111/j.1365-2966.2006.10845.x}{Mon. Not. R. Astron. Soc. \textbf{372}, 136--142 (2006)}.
+\bibitem{ref15} C.-M. Claudel, K. S. Virbhadra, and G. F. R. Ellis,
+\emph{The geometry of photon surfaces},
+\href{https://doi.org/10.1063/1.1308507}{J. Math. Phys. \textbf{42}, 818--838 (2001)}.
+\bibitem{ref16} V. Cardoso, A. S. Miranda, E. Berti, H. Witek, and V. T. Zanchin,
+\emph{Geodesic stability, Lyapunov exponents, and quasinormal modes},
+\href{https://doi.org/10.1103/PhysRevD.79.064016}{Phys. Rev. D \textbf{79}, 064016 (2009)}.
+\bibitem{ref17} S. Hod,
+\emph{On the number of light rings in curved spacetimes of ultra-compact objects},
+\href{https://doi.org/10.1016/j.physletb.2017.11.021}{Phys. Lett. B \textbf{776}, 1--4 (2018)}.
+\bibitem{ref18} A. S. Mikhaylov and V. S. Mikhaylov,
+\emph{Relationship between different types of inverse data for the one-dimensional Schrödinger operator on a half-line},
+\href{https://doi.org/10.1007/s10958-017-3566-2}{J. Math. Sci. \textbf{226}, 779--794 (2017)}.
+\bibitem{ref19} N. Engelhardt and G. T. Horowitz,
+\emph{Towards a reconstruction of general bulk metrics},
+\href{https://doi.org/10.1088/1361-6382/34/1/015004}{Class. Quantum Grav. \textbf{34}, 015004 (2017)}.
+\bibitem{fan} B.-W. Fan and R.-Q. Yang,
+\emph{Application of solving inverse scattering problem in holographic bulk reconstruction},
+\href{https://doi.org/10.1007/JHEP03(2026)044}{J. High Energy Phys. \textbf{03} (2026) 044}.
+\end{thebibliography}
+\end{document}
